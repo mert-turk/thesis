@@ -1,0 +1,371 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[backend=biber, style=numeric]{biblatex} % Loads biblatex, use "biber" backend
+\addbibresource{bibliography/references.bib} % Links your .bib file
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+% \usepackage[colorlinks]{hyperref}
+\usepackage[printonlyused,withpage]{acronym}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{svg}
+\usepackage[table]{xcolor}
+\usepackage{pgfgantt}
+\usepackage{fancyhdr} 
+\pagestyle{fancy}
+\newlist{abbrv}{itemize}{1}
+\setlist[abbrv,1]{label=,labelwidth=1in,align=parleft,itemsep=0.1\baselineskip,leftmargin=!}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{Design and Evaluation of a Fault-Tolerant Firmware Update Architecture for On-Orbit Embedded Systems}
+\author{Mert Türk}
+\date{\today}
+
+\begin{document}
+
+
+\begin{titlepage} 
+    \begin{center}
+        \Large \bfseries{Design and Evaluation of Fault Tolerant Firmware Update Architecture for On-Orbit Embedded Systems}
+    \end{center}
+
+    \begin{center}
+        \vspace*{1.2cm}
+        \noindent \textbf{MASTER THESIS}
+        
+        \noindent \textbf{M.Sc. In Embedded System Design}
+        \vspace*{1.2cm}
+
+        \noindent \textbf{By}
+        \vspace{0.4cm}
+
+        \noindent \textbf{Mert Ali Türk} - 42746
+
+        \vspace*{1.2cm}
+
+        \noindent \textbf{Supervised}
+
+        \noindent \textbf{By}
+        \vspace{0.4cm}
+
+        \noindent \textbf{Prof. Dr.-Ing. Karsten Peter}
+
+        \vspace*{3.5cm}
+        
+        \includegraphics[width=8cm]{figures/logo.jpg}
+    \vspace*{1cm}
+
+    \end{center}
+\end{titlepage}
+
+
+\newpage
+\clearpage 
+\pagenumbering{roman}
+\tableofcontents
+\listoftables
+\listoffigures
+
+\newpage
+\section*{List of Abbreviations}
+\begin{abbrv}
+\item[SPOF]                   Single Point of Failure
+\item[COTS]                   Commercial Off The Shelf
+\item[SEE]  Single Event Effect 
+\item[SoC] System on Chip
+\item[SEU] Single Event Upset
+\item[SEFI] Single Event Functional Interrupt
+\item[ECSS] European Cooperation Space Standardization    
+\end{abbrv}
+
+
+
+
+
+\newpage
+\clearpage 
+\pagenumbering{arabic}
+
+
+\section{Introduction}
+\subsection{Context}
+Space systems operate for a long time without physical access. Maintenance capabilities are not available
+for most space systems. Environmental-induced faults such as radiation-induced faults could affect the space 
+system, and their functional requirements might change over time. Therefore, increasing the flexibility of 
+space systems is helpful to add new functionalities, fix software errors, and maintain space system 
+functionality in an uncertain environment~\cite{roschenak}. Such flexibility is possible with remote software
+updates~\cite{updateflex,roschenak,flexdoc}.
+
+Remote software updates allow the newly developed software to be installed on the system while it is in 
+operation. For example, the Deep Space 1 mission, launched on October 24, 1998, did not include all functions 
+because they were not needed for the basic operation of the mission. Instead, software development was 
+completed after launch, and new software was installed in February 1999~\cite{deep}.
+
+\subsection{Problem Statement}
+
+Updating firmware requires fault-tolerance techniques to increase the reliability of the process \cite{starlink}. Several 
+failure conditions might occur during and after the firmware update process. Such failure conditions might
+occur due to radiation-induced faults, which are referred to as Single Event Effects (SEEs) in the literature, 
+as well as operational failures such as communication loss, power loss, and an urgent reset during the update.
+
+The use of COTS-based computing platforms has increased in the space industry due to their availability and 
+low cost \cite{cots1,cots2}. However, COTS platforms are prone to radiation-induced faults, commonly referred to as Single Event 
+Upsets (SEUs) and Single Event Functional Interrupts (SEFIs). These faults could corrupt memory and processor 
+core registers, lead to system malfunction, and, in some cases, cause total loss of the system.
+
+Firmware update mechanisms commonly reside in the bootloader section, since the mechanism requires an initial 
+state to select the updated firmware image and evaluate its health status before starting it. According to 
+the European Cooperation for Space Standardization (ECSS), bootstrap software is classified as software-level 
+criticality category B \cite{criticb}. This means that a failure in this critical software component might lead to total 
+system loss. Bootloader software itself could be affected by radiation-induced faults, leaving the system 
+unresponsive to any updates or unable to start the application. Therefore, the bootloader could cause the 
+total loss of the system.
+
+
+
+\subsection{Research Gap}
+
+
+Most studies related to firmware updates have addressed operational failures and radiation-induced faults by 
+implementing fault-tolerance techniques. Evaluation of their designs has mostly been conducted through 
+hardware testing under predefined fault-injection conditions. However, hardware testing presents challenges 
+for such evaluations. First of all, fault injection into memory regions and processor core registers can be 
+very difficult in hardware testing. Even if faults can be injected, determining the exact current status of 
+the processor is another challenge. In addition, the number of hardware tests is limited, since automation 
+of such testing is rather difficult.
+
+In the literature, the bootloader as a single point of failure is poorly discussed. Yet, failure or 
+corruption of the bootloader section could leave the system unresponsive to firmware updates and prevent 
+the application from starting \cite{criticb}. This problem has been addressed using external recovery solutions, such as 
+monitoring MCUs and hardware watchdog timers. These solutions can be applied to both bootloader- and 
+application-related SPOFs. However, external recovery solutions increase the cost of the operation. On the 
+other hand, recovery approaches that do not rely on external recovery mechanisms are inherently less 
+reliable. Therefore, the evaluation of mitigating the bootloader as a SPOF without relying on external 
+recovery solutions remains a gap in the literature.
+
+\subsection{Research Questions}
+
+The following research questions address the gaps identified in the previous subsection:
+
+\begin{enumerate} 
+    \item[\textbf{RQ1}] - \textit{How can an on-orbit firmware update architecture be designed to enhance
+    resilience against SEUs and SEFIs in COTS based computing platforms?}
+    \item[\textbf{RQ2}] - \textit{How can fault injection on a virtual platform be employed to quantitavely
+    evaluate the recovery rate of a fault-tolerant firmware update architecture under SEU and SEFI fault
+    conditions?} 
+    \item[\textbf{RQ3}] - \textit{To what extend can a fault-tolerant firmware update architecture mitigate
+    the bootloader as a  single point of failure without relying on an external recovery path?}
+\end{enumerate}
+
+
+To address these research questions, this thesis will design and implement a fault-tolerant 
+firmware update architecture for the Zynq-7000 System-on-Chip (SoC) platform, which is widely 
+used in space industry. A baseline firmware update architecture without fault-tolerant mechanisms 
+will first be developed as a reference. The proposed architecture will then incorporate 
+fault-tolerance mechanisms. Both architectures will be evaluated on a virtual embedded 
+platform using controlled fault injection. The evaluation will compare their recovery behavior.
+The evaluation will be conducted using a simulation environment consisting of a virtual platform, 
+a fault injector, a monitor and analyzer to calculate recovery rate metric.
+
+\subsection{Scope}
+
+This thesis focuses on operational failures, such as power loss and communication failure, as well
+as SEU- and SEFI-related faults affecting the firmware-update architecture. Other radiation effects,
+such as SEL and SEGR, as well as security aspects of remote firmware updates, are outside the scope
+of this study.
+
+
+\newpage
+\section{State of The Art}
+
+\subsection{On-Orbit Software Maintenance and Dependability}
+Why is reliable firmware maintenance important in space systems? What constraints affect COTS-based platforms?
+\subsection{Faults Affecting Boot and Firmware Updates}
+What are SEUs and SEFIs? How can faults affect firmware, boot components, and update processes?
+\subsection{Boot Architectures and Fault-Tolerant Recovery Strategies}
+How do boot and recovery mechanisms work? What approaches exist, and why might the bootloader remain a single point of failure?
+\subsection{Fault Injection and Virtual-Platform Evaluation}
+How have researchers evaluated fault tolerance? What can virtual-platform fault injection demonstrate, and what are its limitations?
+\subsection{Synthesis and Research Gap}
+What does the existing literature establish, what remains unresolved, and how does your research address that gap?
+
+\newpage
+\section{Methodology}
+\subsection{Research Approach}
+The thesis aims to evaluate resilience of firmware update architecture in harsh space envoriment. When it comes to develop systems for space envoriment, it requires special care. Radiation induced faults and lack of maintanance are the main reasons that such systems must include fault tolerance mechanisms in order to survive and operate for long times in this hars envoriment. On top of that, COTS platforms even more prone to radiation induced faults in space envoriment, yet they are highly used in latest developments due to their advantage of their cost and avaliability.
+
+Since RQs require design and evaluation, Design Science Research approach have been adopted for this study. DSR approach is quite popular among engineering and computer science. Since, the thesis aims to design and evaluate the fault tolerant firmware update architecture, DSR is the best fit among other research approaches.
+
+In order to determine critical paths of firmware update architecutre, Fault tree analysis (FTA) conducted. To clarify what kind of faults will be injected to evaluate design, fault models are determined. Fault models are useful to represent potantial failures in the design, and take contra-action, such as fault tolerance mechanisms, when designing. It is also useful to create fault injection scenarios. Fault injection could be done to any part of the system, however some of the faults could stay silent and not create failure we aim to investigate. Therefore, fault models give clear direction, when fault injection scenarios are determined . Fault injection campaign table created based on fault models. Fault injection table shows what, when and where faults are injected in order to show clear evaluation to the reader. Fault injection held with both virtual platform and hardware platform. This hybrid approach is used to decrease limitation of one of another. Virtual platform is useful when it comes to inject faults to memory and processor, automate injection, avoiding physical damage and observing results with ease. On the other hand, hardware platform is necessary to observe correctness of design. Therefore, hybrid fault injection approach is chosed.
+
+After fault injection campaign, the collected results is used to evaluate the design and answer the RQs.
+
+(One image for related to research approach)
+
+
+
+\subsection{Fault Models}
+It is not easy to represent all possible faults that may affect firmware update. Yet, systematic thinking of what can go wrong if certain faults occur is a valuable starting point. Describing consequences of certain faults provides a clear path for how to evaluate these faults, and how to avoid failures in a system caused by these faults. Therefore, it is useful to establish assumptions about possible faults that may occur in a system.
+
+A Fault Model (FM) is an engineering method of describing what could go wrong and its possible consequences in a system or operation when a certain fault occurs.[cite]. The modelling of faults can be described at the level at which the study aims to evaluate. This approach also reduces the investigation of faults which affect the other system components but not the firmware update specifically. Thus, it increases the evaluation correctness. On top of that, it gives a clear direction of where faults should be injected, and makes the fault injection campaign clearer.
+
+This study established a fault model table to demonstrate what kind of faults are taken into account, and are part of the evaluation.
+
+Faults are categorized into two different levels, environmental faults and operational faults.
+Each level represents a different cause of faults. Environmental faults, for instance, represent 
+faults that are present in the environment, such as radiation-induced faults. Operational faults, 
+on the other hand, represent faults that may occur during operation, such as communication loss. 
+To identify which category faults belong to, a special identifier tag is used. Table~\ref{tab:fault_level} below 
+describes fault categories, their scope, and their identifier tags.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Fault Categories}
+    \label{tab:fault_level}
+    \begin{tabularx}{\textwidth}{@{} L{2.5cm} Y L{2.2cm} L{1.8cm} @{}}
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+        \rowcolor[gray]{0.85}
+        \textbf{Category} &
+        \textbf{Description} &
+        \textbf{Identifier} &
+        \textbf{Scope} \\
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+        Level 1 - Environmental Faults &
+        Non-destructive radiation-induced effects, such as SEUs and SEFIs. &
+        FM-E-XXX &
+        In scope \\
+
+        \midrule
+
+        &
+        Potentially destructive radiation-induced effects, such as Single Event Latchup (SEL). &
+        FM-E-XXX &
+        Out of scope \\
+
+        \midrule
+
+        Level 2 - Operational Faults &
+        Faults affecting firmware update operations, such as interrupted writes or communication disruptions. &
+        FM-O-XXX &
+        In scope \\
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+    \end{tabularx}
+\end{table}
+
+
+(Make explanation of fault model table)
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Fault Model }
+    \label{tab:fault_model}
+    \begin{tabularx}{\textwidth}{@{} L{2.5cm} Y L{2.2cm} L{2.5cm} @{}}
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+        \rowcolor[gray]{0.85}
+        \textbf{Fault ID} &
+        \textbf{Fault Model} &
+        \textbf{Affected Element} &
+        \textbf{Potantial Consequence } \\
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+        FM-E-001 & Single-bit upset & Firmware image A & Active firmware becomes corrupted. \\
+
+        \midrule
+
+        FM-E-002 & Single-bit upset & Firmware image B & Firmware image becomes corrupted \\
+
+        \midrule
+
+        \dots & \dots & \dots & \dots \\
+        
+        \midrule
+
+        FM-O-007 & Incorrect firmware package & Invalid firmware installation & Input/data faultt \\
+
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+    \end{tabularx}
+\end{table}
+
+
+\subsection{Fault Injection Campaign}
+Injection strategy, scenarios, test cases, execution procedure, data collection
+\subsection{Evaluation Methodology}
+Recovery metrics, success criteria, data analysis
+\subsection{Experimental Platform}
+What system will I investigate, and under what assumptions?
+Virtual platform, system boundaries, scope
+\subsection{Experimental Limitations}
+Virtual platform limitations, validity boundaries
+
+
+
+\newpage
+\section{Proposed Architecture}
+
+\newpage
+\section{Design}
+How did you implemented architecture you created in methodology section?
+\subsection{Hardware Platform}
+\subsection{Software Environment}
+\subsection{Bootloader Implementation}
+\subsection{State Management}
+\subsection{Firmware Storage Layout}
+
+
+\newpage
+\section{Evaluation and Results}
+\subsection{Evaluation Objectives}
+\subsection{Demonstration}
+\subsubsection{Demonstration Envoriment}
+\subsubsection{Fault Injection Scenerio}
+
+\subsection{Results}
+\subsubsection{Resource Analysis}
+\subsubsection{Performance Analysis}
+\subsubsection{Recovery Analysis}
+
+\newpage
+\section{Discussion}
+Discuss your results and based on your findings, which approach is applicable for firmware Update
+for on orbit embedded systems?
+
+
+\include{chapters/conclusion/conclusion.tex}
+
+
+\newpage
+\printbibliography
+
+
+\newpage
+\appendix
+\section{Fault Models}
+% the \\ insures the section title is centered below the phrase: AppendixA
+\input{chapters/appendix/fault_model_longtable}
+
+\newpage
+\section{Title of Appendix B}
+% the \\ insures the section title is centered below the phrase: Appendix B
+
+
+\end{document}
