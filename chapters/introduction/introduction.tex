@@ -1,0 +1,86 @@
+\section{Introduction}
+\subsection{Context}
+Space systems operate for a long time without physical access. Maintenance capabilities are not available
+for most space systems. Environmental-induced faults such as radiation-induced faults could affect the space 
+system, and their functional requirements might change over time. Therefore, increasing the flexibility of 
+space systems is helpful to add new functionalities, fix software errors, and maintain space system 
+functionality in an uncertain environment~\cite{roschenak}. Such flexibility is possible with remote software
+updates~\cite{updateflex,roschenak,flexdoc}.
+
+Remote software updates allow the newly developed software to be installed on the system while it is in 
+operation. For example, the Deep Space 1 mission, launched on October 24, 1998, did not include all functions 
+because they were not needed for the basic operation of the mission. Instead, software development was 
+completed after launch, and new software was installed in February 1999~\cite{deep}.
+
+\subsection{Problem Statement}
+
+Updating firmware requires fault-tolerance techniques to increase the reliability of the process \cite{starlink}. Several 
+failure conditions might occur during and after the firmware update process. Such failure conditions might
+occur due to radiation-induced faults, which are referred to as Single Event Effects (SEEs) in the literature, 
+as well as operational failures such as communication loss, power loss, and an urgent reset during the update.
+
+The use of COTS-based computing platforms has increased in the space industry due to their availability and 
+low cost \cite{cots1,cots2}. However, COTS platforms are prone to radiation-induced faults, commonly referred to as Single Event 
+Upsets (SEUs) and Single Event Functional Interrupts (SEFIs). These faults could corrupt memory and processor 
+core registers, lead to system malfunction, and, in some cases, cause total loss of the system.
+
+Firmware update mechanisms commonly reside in the bootloader section, since the mechanism requires an initial 
+state to select the updated firmware image and evaluate its health status before starting it. According to 
+the European Cooperation for Space Standardization (ECSS), bootstrap software is classified as software-level 
+criticality category B \cite{criticb}. This means that a failure in this critical software component might lead to total 
+system loss. Bootloader software itself could be affected by radiation-induced faults, leaving the system 
+unresponsive to any updates or unable to start the application. Therefore, the bootloader could cause the 
+total loss of the system.
+
+
+
+\subsection{Research Gap}
+
+
+Most studies related to firmware updates have addressed operational failures and radiation-induced faults by 
+implementing fault-tolerance techniques. Evaluation of their designs has mostly been conducted through 
+hardware testing under predefined fault-injection conditions. However, hardware testing presents challenges 
+for such evaluations. First of all, fault injection into memory regions and processor core registers can be 
+very difficult in hardware testing. Even if faults can be injected, determining the exact current status of 
+the processor is another challenge. In addition, the number of hardware tests is limited, since automation 
+of such testing is rather difficultt.
+
+In the literature, the bootloader as a single point of failure is poorly discussed. Yet, failure or 
+corruption of the bootloader section could leave the system unresponsive to firmware updates and prevent 
+the application from starting \cite{criticb}. This problem has been addressed using external recovery solutions, such as 
+monitoring MCUs and hardware watchdog timers. These solutions can be applied to both bootloader- and 
+application-related SPOFs. However, external recovery solutions increase the cost of the operation. On the 
+other hand, recovery approaches that do not rely on external recovery mechanisms are inherently less 
+reliable. Therefore, the evaluation of mitigating the bootloader as a SPOF without relying on external 
+recovery solutions remains a gap in the literature.
+
+\subsection{Research Questions}
+
+The following research questions address the gaps identified in the previous subsection:
+
+\begin{enumerate} 
+    \item[\textbf{RQ1}] - \textit{How can an on-orbit firmware update architecture be designed to enhance
+    resilience against SEUs and SEFIs in COTS based computing platforms?}
+    \item[\textbf{RQ2}] - \textit{How can fault injection on a virtual platform be employed to quantitavely
+    evaluate the recovery rate of a fault-tolerant firmware update architecture under SEU and SEFI fault
+    conditions?} 
+    \item[\textbf{RQ3}] - \textit{To what extend can a fault-tolerant firmware update architecture mitigate
+    the bootloader as a  single point of failure without relying on an external recovery path?}
+\end{enumerate}
+
+
+To address these research questions, this thesis will design and implement a fault-tolerant 
+firmware update architecture for the Zynq-7000 System-on-Chip (SoC) platform, which is widely 
+used in space industry. A baseline firmware update architecture without fault-tolerant mechanisms 
+will first be developed as a reference. The proposed architecture will then incorporate 
+fault-tolerance mechanisms. Both architectures will be evaluated on a virtual embedded 
+platform using controlled fault injection. The evaluation will compare their recovery behavior.
+The evaluation will be conducted using a simulation environment consisting of a virtual platform, 
+a fault injector, a monitor and analyzer to calculate recovery rate metric.
+
+\subsection{Scope}
+
+This thesis focuses on operational failures, such as power loss and communication failure, as well
+as SEU- and SEFI-related faults affecting the firmware-update architecture. Other radiation effects,
+such as SEL and SEGR, as well as security aspects of remote firmware updates, are outside the scope
+of this study.

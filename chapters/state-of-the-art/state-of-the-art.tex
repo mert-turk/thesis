@@ -1,0 +1,31 @@
+\section{State of The Art}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{On-Orbit Software Maintenance}
+Maintenance is the technical process of inspecting, servicing, or repairing to keep assets in working condition [cite]. However, it requires special care for systems which are not easily accessible for maintenance services. Space systems are developed in a way that allows them to maintain their operation throughout their lifecycle without the need for maintenance. One of the core reasons is that maintenance of space systems is limited. Space transportation has considerable costs [cite]. Therefore, space system maintenance with physical access is limited. All of these limitations make remote maintenance particularly important. Space systems function based on their on-board software. Software is an engineering product, and it may contain defects. So, it could be the reason for non-operational space systems [cite]. Therefore, on-orbit software maintenance services are an important aspect that can increase the reliability and duration of operation of on-orbit space systems. Hardware maintenance may not be accessible remotely, but software maintenance is possible through software updates.
+
+Flexibility is an important aspect for on-orbit systems. Spacecraft are often designed for missions lasting several years. However, requirements may change during the operational period. Additionally, new mission capabilities may be introduced [cite]. According to the software maintenance classification [cite], adaptive maintenance involves modifying software to accommodate new requirements or changes. There are several examples of adaptive maintenance for spacecraft: [give all examples in here]. Therefore, on-orbit software maintenance allows spacecraft to adapt to mission changes without requiring physical access. On-orbit software maintenance provides flexibility throughout the spacecraft lifecycle.
+
+A software update is a modification or improvement provided by a developer to an existing program or device firmware [cite]. The primary purposes of software updates are to fix bugs, add new features, or improve performance [cite]. Therefore, on-orbit software maintenance can be achieved through remote software updates.
+
+Yet, there are several challenges for on-orbit software updates. Space is a harsh environment. Radiation-induced faults could affect the software update process and decrease the reliability of the system. Operational faults such as power interruptions and limited bandwidth are also aspects that should be taken into account when explaining the challenges of on-orbit software updates.
+
+There are several fault-tolerance techniques to mitigate the challenges described above. These techniques have different purposes and limitations. Some address communication reliability, while others address integrity or overall system recoverability. For example, redundant application software addresses recovery in case the primary application software fails, integrity verification addresses corruption detection, and reliable transfer protocols address communication loss during operation. All of these techniques will be discussed in depth in the next chapters.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Faults Affecting Boot and Firmware Updates}
+What are SEUs and SEFIs? How can faults affect firmware, boot components, and update processes?
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Boot Architectures and Fault-Tolerant Recovery Strategies}
+How do boot and recovery mechanisms work? What approaches exist, and why might the bootloader remain a single point of failure?
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Fault Injection and Virtual-Platform Evaluation}
+How have researchers evaluated fault tolerance? What can virtual-platform fault injection demonstrate, and what are its limitations?
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Synthesis and Research Gap}
+What does the existing literature establish, what remains unresolved, and how does your research address that gap?
