@@ -153,3 +153,102 @@ type = {PhD Dissertation}
 }
 
 
+@article{fullimagelimit,
+  title = {Incremental Firmware Update Over-the-Air for Low-Power {{IoT}} Devices over {{LoRaWAN}}},
+  author = {De Simone, Andrea and Turvani, Giovanna and Riente, Fabrizio},
+  date = {2025-11},
+  journaltitle = {Internet of Things},
+  shortjournal = {Internet of Things},
+  volume = {34},
+  pages = {101772},
+  issn = {25426605},
+  doi = {10.1016/j.iot.2025.101772},
+  url = {https://linkinghub.elsevier.com/retrieve/pii/S2542660525002860},
+  urldate = {2026-12-03},
+  abstract = {Remote firmware updates in Internet of Things (IoT) devices remain a major challenge due to the constraints of many IoT communication protocols. In particular, transmitting full firmware images over low-bandwidth links such as Long Range Wide Area Network (LoRaWAN) is often impractical. Existing techniques, such as firmware partitioning, can alleviate the problem but are often insufficient, especially for battery-powered devices where time and energy are critical constraints. Consequently, physical maintenance is still frequently required, which is costly and impractical in large-scale deployments. In this work, we introduce bpatch, a lightweight method for generating highly compact delta patches that enable on-device firmware reconstruction. The algorithm is explicitly designed for low-power devices, minimizing memory requirements and computational overhead during the update process. We evaluate bpatch on 173 firmware images across three architectures. Results show that it reduces update payloads by up to 39,000×for near-identical updates and by 9–18×for typical minor revisions, eliminating the need to transmit full firmware images. Experimental results further demonstrate significant time and energy savings, with performance comparable to more complex alternatives. bpatch is released as opensource and, although demonstrated on LoRaWAN, the approach is flexible and can be adapted to other IoT communication technologies.},
+  langid = {english},
+  file = {/home/mat/Zotero/storage/CF4FSZ6Q/De Simone et al. - 2025 - Incremental firmware update over-the-air for low-power IoT devices over LoRaWAN.pdf}
+}
+
+
+@inproceedings{fulldiffcomp,
+  title = {{{UpKit}}: {{An Open-Source}}, {{Portable}}, and {{Lightweight Update Framework}} for {{Constrained IoT Devices}}},
+  shorttitle = {{{UpKit}}},
+  booktitle = {2019 {{IEEE}} 39th {{International Conference}} on {{Distributed Computing Systems}} ({{ICDCS}})},
+  author = {Langiu, Antonio and Boano, Carlo Alberto and Schuß, Markus and Römer, Kay},
+  date = {2019-07},
+  pages = {2101--2112},
+  issn = {2575-8411},
+  doi = {10.1109/ICDCS.2019.00207},
+  url = {https://ieeexplore.ieee.org/document/8884933/},
+  urldate = {2026-12-03},
+  abstract = {Updating the software running on constrained IoT devices such as low-power sensors and actuators in a secure and efficient way is an open problem. The limited computational, memory, and storage capabilities of these devices, together with their small energy budget, indeed, restrict the number of features that can be embedded into an update system and make it also difficult to build a generic and compact solution. As a result, existing update systems for constrained IoT devices are often not portable, do not perform a proper verification of the downloaded firmware, or focus only on a single phase of the update process, which exposes them to security threats and calls for new solutions. In this paper we present UpKit, a portable and lightweight software update framework for constrained IoT devices encompassing all phases of the update process: from the generation and signature of a new firmware, to the transmission of the latter to an IoT device, its verification and installation. UpKit employs a novel update architecture that is agnostic to how new firmware images are distributed and that introduces a double-signature process to guarantee the freshness of a new firmware. This, together with an additional verification step, allows also to reject invalid software at an early stage and to prevent an unnecessary reboot of the device. We keep UpKit's design modular and provide an open-source implementation for several operating systems, hardware platforms, as well as cryptographic libraries. We further include support for differential updates and flexible memory slots, which allows to significantly increase the efficiency of the update process. An experimental evaluation shows that UpKit can be used to efficiently update highly-constrained IoT devices, and that it has a comparable memory footprint to state-of-the-art solutions, despite the introduction of several features.},
+  eventtitle = {2019 {{IEEE}} 39th {{International Conference}} on {{Distributed Computing Systems}} ({{ICDCS}})},
+  keywords = {Constrained devices,Contiki,Cryptography,Hardware,Internet of Things,Libraries,Open source software,Performance evaluation,Pull and Push approach,RIOT,Servers,Software Updates,Zephyr},
+  file = {/home/mat/Zotero/storage/BUZ7N9QY/Langiu et al. - 2019 - UpKit An Open-Source, Portable, and Lightweight Update Framework for Constrained IoT Devices.pdf}
+}
+
+@inproceedings{fullimageeval,
+  title = {Evaluating {{Differential Firmware Updates}} for {{Embedded IoT Device Fleets}}},
+  booktitle = {2025 {{IEEE}} 21st {{International Conference}} on {{Factory Communication Systems}} ({{WFCS}})},
+  author = {Sorensen, Jayden Renee and Rashid, Syed Aftab and ElHussini, Hossam and Dan, Andrei-Marian},
+  date = {2025-06},
+  pages = {1--8},
+  issn = {2835-8414},
+  doi = {10.1109/WFCS63373.2025.11077647},
+  url = {https://ieeexplore.ieee.org/document/11077647/},
+  urldate = {2026-11-08},
+  abstract = {Remote firmware updates are critical for maintaining the performance and security of Internet-of-Things (IoT) device fleets. Remote updates are especially critical from a fleet management perspective, requiring thousands of devices to be kept up-to-date. When considering a fleet of devices, transferring large update files is inefficient. Therefore many modern systems consider differential updates. In this work, we describe and evaluate a secure differential update implementation for fleets of embedded IoT devices. We demonstrate how differential updates can be performed on a real hardware platform using a popular open-source embedded update framework, SWUpdate. We also show how differential updates can integrate with redundancy concepts such as A/B partitioning and on-device security mechanisms such as secure boot. Our experiments, performed using both real hardware and a device fleet simulator, identify crucial differences between differential and full-image updates: the differential updates can decrease the file size by 49\%, the install time by 78\%, and require up to 77\% more temporary disk memory compared to full-image updates. These key insights are essential for developers and practitioners when selecting the IoT firmware update strategy.},
+  eventtitle = {2025 {{IEEE}} 21st {{International Conference}} on {{Factory Communication Systems}} ({{WFCS}})},
+  keywords = {Hardware,Internet of Things,Memory management,Microprogramming,Object recognition,Performance evaluation,Production facilities,Prototypes,Redundancy,Security},
+  file = {/home/mat/Zotero/storage/QTYJKHLQ/Sorensen et al. - 2025 - Evaluating Differential Firmware Updates for Embedded IoT Device Fleets.pdf}
+}
+
+@article{partialUpd,
+  title = {An {{Efficient}} and {{Secure Automotive Wireless Software Update Framework}}},
+  author = {Steger, Marco and Boano, Carlo Alberto and Niedermayr, Thomas and Karner, Michael and Hillebrand, Joachim and Roemer, Kay and Rom, Werner},
+  date = {2018-05},
+  journaltitle = {IEEE Transactions on Industrial Informatics},
+  volume = {14},
+  number = {5},
+  pages = {2181--2193},
+  issn = {1941-0050},
+  doi = {10.1109/TII.2017.2776250},
+  url = {https://ieeexplore.ieee.org/document/8141933/},
+  urldate = {2026-12-05},
+  abstract = {Future vehicles will be wirelessly connected to nearby vehicles, to the road infrastructure, and to the Internet, thereby becoming an integral part of the Internet of Things. New comfort features, safety functions, and a number of new vehicle-specific services will be integrated in future smart vehicles. These include a fast, secure, and reliable way to diagnose and reconfigure a vehicle, as well as the installation of new software (SW) on its integrated electronic control units (ECUs). Such wireless SW updates are beneficial for both automotive carmakers and customers, as they allow us to securely enable new features on the vehicle and to fix SW bugs by installing a new SW version over the air. A secure and dependable wireless SW update process is valuable in the entire lifetime of a modern vehicle as it can be used already during vehicle development and manufacturing process on the assembly line, as well as during vehicle maintenance in a service center. Additionally, future vehicles will allow us to remotely download up-to-date SW on the ECUs. To support this process over the entire vehicle's lifetime, a generic framework is needed. In this paper, SecUp, a generic framework enabling secure and efficient wireless automotive SW updates is proposed. SecUp utilizes IEEE 802.11s as wireless medium to interconnect vehicles and diagnostic devices in a dependable and fast way. Additionally, SecUp is enabling beneficial wireless SW update features such as parallel and partial SW updates to increase the efficiency, and comprises advanced security mechanisms to prevent abuse and attacks.},
+  keywords = {Automotive engineering,Automotive systems,Communication system security,generic framework,IEEE 802.11 Standard,IEEE 802.11s,Informatics,SecUp,Security,security concept,Software,Wireless communication,wireless software (SW) updates},
+  file = {/home/mat/Zotero/storage/HH72JRUM/Steger et al. - 2018 - An Efficient and Secure Automotive Wireless Software Update Framework.pdf}
+}
+
+@article{fulldeltacompare,
+  title = {Universal Framework for Remote Firmware Updates of Low-Power Devices},
+  author = {Kachman, Ondrej and Balaz, Marcel and Malik, Peter},
+  date = {2019-05},
+  journaltitle = {Computer Communications},
+  shortjournal = {Computer Communications},
+  volume = {139},
+  pages = {91--102},
+  issn = {01403664},
+  doi = {10.1016/j.comcom.2019.03.014},
+  url = {https://linkinghub.elsevier.com/retrieve/pii/S0140366418307722},
+  urldate = {2026-11-24},
+  abstract = {Remote firmware updates are nowadays an important part of any firmware for embedded devices. In systems with dozens or even hundreds of devices, for example wireless sensor networks, cyber–physical systems, smart systems, etc., reprogramming each device manually just to fix a simple issue would be ineffective. We present a novel multiplatform framework for remote updates of low-power embedded devices. Our approach achieves its multiplatform nature through the availability of standard object files for almost every existing platform. We avoid any alteration of the source code and focus on thorough analysis of the firmware outline and generation of the linker commands. The framework tracks changes in the firmware, improves similarity between various versions and generates a differential file, called delta or patch. Reducing data shared between devices with delta files and minimizing the amount of memory operations improves the energy efficiency of an update. The process reduces the update size by approximately 80\% compared to the full firmware transfer and improves over existing differencing solutions variously from 5\% to 50\%. The framework is designed for battery powered, physically inaccessible low-power devices in heterogeneous systems but can be used for any device connected to any network.},
+  langid = {english},
+  file = {/home/mat/Zotero/storage/NQUPDT4B/Kachman et al. - 2019 - Universal framework for remote firmware updates of low-power devices.pdf}
+}
+
+@article{diffupdate,
+  title = {Cybersecurity of {{Firmware Updates}}},
+  author = {Bielawski, Russ and Gaynier, Ron and Ma, Dr Di and Lauzon, Sam and Weimerskirch, Dr André},
+  langid = {english},
+  file = {/home/mat/Zotero/storage/24GRP5BR/Bielawski et al. - Cybersecurity of Firmware Updates.pdf}
+}
+
+@article{diffuplimit,
+  title = {Differential {{Update Methods}} in {{Dual-Bank OTA Systems}}},
+  author = {Ohtonen, Viivi},
+  abstract = {Over-The-Air (OTA) updates are a modern way of updating devices. Update is performed, when changes have been made compared to the previous version. In full-image updates, the update size is the size of the full software image regardless of the size of the changes. Because transferring full images is expensive, considering alternative update mechanisms is relevant for systems that are regurarly being updated. Differential update methods introduce a way to include only the changed parts into the update data. There is a variety of update mechanisms and open-source frameworks that support differential updates. A simple way to create a differential update is through a delta file, that includes an instruction set to get from the current version to the new version. The delta file can be computed off-device and sent to the target device that has the current software. The topic of OTA update methods is increasingly relevant because the software keeps growing and reaches the memory limits of highly resource-limited devices. In a situation where the update reaches the memory limits of a device, transferring the data will fail. This Master’s thesis was done for KONE Oyj to explore and evaluate differential software update mechanisms for the custom embedded Linux system. This work introduces different update mechanisms and frameworks and presents a proof-of-concept testing of two different update tools, from which one is a classic delta algorithm xdelta3 and the other is a chunking-based synchronization algorithm casync. Results of the tests indicate that xdelta3 requires less computational effort than casync, but lacks an efficient version control system, making casync a more ideal choice in an environment with multiple device variants. It is possible to keep the current custom update system and integrate and maintain a differential update mechanism as part of it. However, the study suggests that adopting an open-source framework such as RAUC for differential updates can reduce integration effort and improve maintainability.},
+  langid = {english},
+  file = {/home/mat/Zotero/storage/JKLZSJUS/Ohtonen - Differential Update Methods in Dual-Bank OTA Systems.pdf}
+}

@@ -13,17 +13,56 @@ Yet, there are several challenges for on-orbit software updates. Space is a hars
 There are several fault-tolerance techniques to mitigate the challenges described above. These techniques have different purposes and limitations. Some address communication reliability, while others address integrity or overall system recoverability. For example, redundant application software addresses recovery in case the primary application software fails, integrity verification addresses corruption detection, and reliable transfer protocols address communication loss during operation. All of these techniques will be discussed in depth in the next chapters.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Firmware Update Strategies}
+\subsection{Firmware Update Methods}
+Software update mechanism allows the deployment of system changes and bug fixes and allows the system to adapt to new mission requirements [cite]. There are several update strategies that address different kinds of mission requirements. Full image update rewrites the whole new image to the system storage area. Partial update only modifies specific fields, leaving the rest of the existing image unchanged. Both have advantages and disadvantages. Full image update is an easier solution; it does not have a dependency on the current image. Partial update, on the other hand, is time-efficient, since it does not need to update the whole image.
+
+Reception of the update image is an important aspect of the mission. The update image can be received during runtime or downtime. The advantage of runtime reception is that it decreases downtime, which is crucial for mission-critical systems.
+
+Storage of the received image is usually determined by the resources the system has. If there is enough volatile memory, the received image is stored in volatile memory first, before integrity checking. If volatile memory is limited, it is usually stored in flash memory. This requires rewriting flash sections.
+
+After reception of the new image, it should be activated. Reset-based activation is popular due to its simplicity. A bootloader is a piece of software that runs after a system reset. It can select the activated image to start and give CPU resources to the updated image. A bootloader can include a software update mechanism. Different update strategies will be discussed in the next subsections in depth, specifically their advantages and limitations regarding bandwidth, availability, and complexity.
+
+\subsubsection{Full Image Update}
+There are different update strategies for different mission requirements. 
+These strategies are compared by update size, time, and risk.
+
+A full image update replaces the whole image binary with a newer image. It offers simplicity
+due to its independence from the older version of the image~\cite{fullimageeval}. However, it results in a longer
+update time. Especially for large images, this update time could be the main limiting factor~\cite{fullimagelimit, fulldiffcomp}.
+
+\subsubsection{Partial Update}
+A partial update replaces only the parts of the software that have changed compared to 
+the currently installed software version~\cite{partialUpd}. The idea is that when a small part 
+of the software has changed, there is no need to install the whole image. Updating a 
+large piece of software requires time, energy, and memory~\cite{fulldeltacompare}. This can be addressed by a partial update. A partial update requires rewriting a memory section or sections. So even though the change is small, that section must be completely rewritten. That limits the reduction in payload size.
+
+\subsubsection{Differential Update}
+A differential or delta update is an update mechanism that, unlike full image updates, updates
+only the differences between the previous and new images~\cite{diffupdate}. A differential update mechanism generates differential 
+files, called delta files or patches. These files encode the differences between the previous 
+and new versions of the image~\cite{fullimageeval}. By differentiating two files, a differential update reduces update 
+size, bandwidth consumption, and update latency. However, a differential update introduces additional 
+complexity that should be taken into account. A delta patch is generated from a base image. So, 
+the delta file depends on the previous image. Also, newly written data of different sizes might have to shift 
+and relocate the unchanged data. On top of this, when a called function is changed, all software 
+components which call this function must be updated with the new address of the function ~\cite{diffuplimit,diffupdate}. 
+That increases the delta patch size and also the complexity of the operation.
+
+\subsubsection{Dynamic Update}
+
+\subsubsection{Update Reception}
+
+\subsubsection{Update Activation}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Firmware Updates in the Space Environment}
+\subsection{Firmware Updates in Space Environment}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Fault-Tolerant Firmware Update Architectures}
+\subsection{Fault-Tolerant Techniques}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Fault Injection and Evaluation}
+\subsection{Fault Injection}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Related Work and Comparative Analysis}
