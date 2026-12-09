@@ -35,6 +35,8 @@ A partial update replaces only the parts of the software that have changed compa
 the currently installed software version~\cite{partialUpd}. The idea is that when a small part 
 of the software has changed, there is no need to install the whole image. Updating a 
 large piece of software requires time, energy, and memory~\cite{fulldeltacompare}. This can be addressed by a partial update. A partial update requires rewriting a memory section or sections. So even though the change is small, that section must be completely rewritten. That limits the reduction in payload size.
+[TODO: Add hot or cold patch to here, specially look at the nasa jpl paper~\cite{marsJpl}]
+
 
 \subsubsection{Differential Update}
 A differential or delta update is an update mechanism that, unlike full image updates, updates
@@ -49,10 +51,54 @@ components which call this function must be updated with the new address of the 
 That increases the delta patch size and also the complexity of the operation.
 
 \subsubsection{Dynamic Update}
+Dynamic software updating allows software systems to be updated while they are still running and 
+does not require stopping and restarting the system. This is especially important for systems where 
+minimal downtime is a requirement~\cite{dynamicIntro,dynamicLimits}. Dynamic software updating requires identifying a safe point at 
+which affected code can be replaced. A safe update point should be chosen at a moment that suspends 
+operation minimally. Also, updating the update mechanism itself introduces a challenge~\cite{dynamicChallenges}.
 
 \subsubsection{Update Reception}
+Update reception is the time window between the start of receiving the update image and the 
+reception of the last byte. Generally, an update request is sent as a telecommand to the OBC.
+After successfully receiving the update command, the OBC waits for the upcoming image bytes. 
+The important question is what the OBC is doing during the update?
+
+There are two dominant approaches to this question in the literature. In background reception, the 
+OBC continues its normal operation while receiving the update image in the background~\cite{CubeSatFlightSoftware,NovelMethodInOrbit}. 
+The maintenance mode approach is that after the update request, the OBC enters maintenance mode, 
+where it receives the update image and handles the update process.
+
+Spacecraft ground contact is intermittent. Every LEO satellite passes over a given ground station 
+for only 5–12 minutes per orbit and may have 4–8 contact windows per day~\cite{taoTransmitting}. Unlike terrestrial 
+systems, the architecture of space-based systems should take interrupted transfers into account~\cite{Satelight}. 
+Intermittent spacecraft ground contact requires an update protocol that separates large software 
+payloads into segments~\cite{LargeConstUpdate}. A good example of such a protocol is the CCSDS File Delivery Protocol 
+(CFDP)~\cite{cfdp}. The CFDP is designed to transfer files over space links where delays and 
+interruptions can affect delivery. It supports firmware uploads and allows the receiver to 
+request the transmission of missing file segments.
+
+Staging is an important step of the update process. The OBC buffers the received update software 
+either in volatile or non-volatile memory, depending on the architecture~\cite{CubeSatFlightSoftware,NovelMethodInOrbit, InFlightFirwamre}. 
+After the transmission is finished, the validity of the staged update image can be checked. Upon successful validation, 
+the staged update image can be written to the non-volatile memory of the OBC~\cite{fwUpdatingforNanoSat, nahiri}. 
+An illustrative example of staging an update image is NASA’s Jet Propulsion Laboratory for the Psyche project. 
+As the segment files arrived onboard, the primary OBC stored them within its NAND file system. 
+Ground control checked the validity of each file on the NAND file system before proceeding. After 
+the upload, the Load and Patch (LAP) service reassembled the files in an SDRAM staging buffer 
+before programming the image into NOR flash~\cite{PsycheJPL}.
+
 
 \subsubsection{Update Activation}
+After uploading the validated image to non-volatile memory, the next step is to activate the update image. 
+In reset-based activation, the system starts executing the updated software after a reset~\cite{fwUpdatingforNanoSat,CubeSatFlightSoftware,NovelMethodInOrbit}. 
+The upload and activation of the updated software can therefore be scheduled separately. For example, ESA uploaded the new Mars Express software 
+to spare onboard memory and scheduled a later reboot to start executing it~\cite{MarsExpress}.
+
+For a partial update, activation of the uploaded patch or software components can be done while the 
+application is running. A good example is NASA’s Curiosity rover. They have used two 
+different patch styles: hot patching modifies the flight software in RAM, but the changes do not 
+persist after a reboot. Cold patching is applied like hot patching, but it introduces permanent 
+changes that persist across all future reboots~\cite{marsJpl}.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

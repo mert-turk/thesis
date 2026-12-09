@@ -78,10 +78,22 @@ be different this time?},
 }
 
 @article{nahiri,
-  author = {Leila Nahiri and Mohammed Alae Chanoui and Adnane Addaim and Zouhair Guennoun and Mohammed Sbihi},
-  title = {Firmware Updating Approach for FPGA-Based SDR Nanosatellite Payload},
-  journal = {International Journal of Aeronautical and Space Sciences},
-  year = {2025},
+  title = {Firmware {{Updating Approach}} for {{FPGA-Based SDR Nanosatellite Payload}}},
+  author = {Nahiri, Leila and Chanoui, Mohammed Alae and Addaim, Adnane and Guennoun, Zouhair and Sbihi, Mohammed},
+  date = {2026-03},
+  journaltitle = {International Journal of Aeronautical and Space Sciences},
+  shortjournal = {Int. J. Aeronaut. Space Sci.},
+  volume = {27},
+  number = {2},
+  pages = {1775--1790},
+  issn = {2093-274X, 2093-2480},
+  doi = {10.1007/s42405-025-01016-3},
+  url = {https://link.springer.com/10.1007/s42405-025-01016-3},
+  urldate = {2026-11-06},
+  abstract = {Remote firmware updates are vital for enhancing the adaptability and functionality of satellites during their missions. This article introduces a novel framework for securely and efficiently updating the firmware of an FPGA-based Software-Defined Radio payload on a nanosatellite. By addressing challenges, such as limited bandwidth, intermittent communication, and constrained satellite pass durations, the proposed method ensures reliable in-orbit reconfiguration. The approach leverages compression, packing, and splitting techniques to optimize data transmission, enabling the firmware files to be divided into smaller, manageable chunks for secure transfer across multiple satellite passes. The framework is validated through a structured, three-phase process. In the first phase, the firmware is tested in isolation on the SDR platform, ensuring its functionality and integrity. The second phase involves integration and testing on the Engineering Model (EM) of the nanosatellite, simulating operational conditions under controlled scenarios. Finally, the third phase replicates in-orbit conditions by simulating firmware updates via S-band communication between a ground station and the EM nanosatellite. This multi-phase validation demonstrates the feasibility of overcoming the inherent challenges of in-orbit firmware updates, such as maintaining data integrity and minimizing transmission time. The results confirm that the proposed method provides a robust, secure, and efficient framework for firmware updates, contributing to the resilience and operational flexibility of nanosatellite missions in dynamic space environments.},
+  langid = {english},
+  keywords = {relevance:medium},
+  file = {/home/mat/Zotero/storage/488CBV8A/Nahiri et al. - 2026 - Firmware Updating Approach for FPGA-Based SDR Nanosatellite Payload.pdf}
 }
 
 @article{Garrido,
@@ -251,4 +263,200 @@ type = {PhD Dissertation}
   abstract = {Over-The-Air (OTA) updates are a modern way of updating devices. Update is performed, when changes have been made compared to the previous version. In full-image updates, the update size is the size of the full software image regardless of the size of the changes. Because transferring full images is expensive, considering alternative update mechanisms is relevant for systems that are regurarly being updated. Differential update methods introduce a way to include only the changed parts into the update data. There is a variety of update mechanisms and open-source frameworks that support differential updates. A simple way to create a differential update is through a delta file, that includes an instruction set to get from the current version to the new version. The delta file can be computed off-device and sent to the target device that has the current software. The topic of OTA update methods is increasingly relevant because the software keeps growing and reaches the memory limits of highly resource-limited devices. In a situation where the update reaches the memory limits of a device, transferring the data will fail. This Master’s thesis was done for KONE Oyj to explore and evaluate differential software update mechanisms for the custom embedded Linux system. This work introduces different update mechanisms and frameworks and presents a proof-of-concept testing of two different update tools, from which one is a classic delta algorithm xdelta3 and the other is a chunking-based synchronization algorithm casync. Results of the tests indicate that xdelta3 requires less computational effort than casync, but lacks an efficient version control system, making casync a more ideal choice in an environment with multiple device variants. It is possible to keep the current custom update system and integrate and maintain a differential update mechanism as part of it. However, the study suggests that adopting an open-source framework such as RAUC for differential updates can reduce integration effort and improve maintainability.},
   langid = {english},
   file = {/home/mat/Zotero/storage/JKLZSJUS/Ohtonen - Differential Update Methods in Dual-Bank OTA Systems.pdf}
+}
+
+@article{dynamicIntro,
+  title = {A {{Survey}} about {{Dynamic Software Updating}}},
+  author = {Miedes, Emili and Munoz-Escoı, Francesc D},
+  langid = {english},
+  file = {/home/mat/Zotero/storage/KR9CSU7U/Miedes and Munoz-Escoı - A Survey about Dynamic Software Updating.pdf}
+}
+
+@article{dynamicLimits,
+  title = {Dynamic Software Updating},
+  author = {Hicks, Michael and Nettles, Scott},
+  date = {2005-11-01},
+  journaltitle = {ACM Trans. Program. Lang. Syst.},
+  volume = {27},
+  number = {6},
+  pages = {1049--1096},
+  issn = {0164-0925},
+  doi = {10.1145/1108970.1108971},
+  url = {https://dl.acm.org/doi/10.1145/1108970.1108971},
+  urldate = {2026-11-24},
+  abstract = {Many important applications must run continuously and without interruption, and yet also must be changed to fix bugs or upgrade functionality. No prior general-purpose methodology for dynamic updating achieves a practical balance between flexibility, robustness, low overhead, ease of use, and low cost.We present an approach for C-like languages that provides type-safe dynamic updating of native code in an extremely flexible manner---code, data, and types may be updated, at programmer-determined times---and permits the use of automated tools to aid the programmer in the updating process. Our system is based on dynamic patches that contain both the updated code and the code needed to transition from the old version to the new. A novel aspect of our patches is that they consist of verifiable native code (e.g. Proof-Carrying Code or Typed Assembly Language), which is native code accompanied by annotations that allow online verification of the code's safety. We discuss how patches are generated mostly automatically, how they are applied using dynamic-linking technology, and how code is compiled to make it updateable.To concretely illustrate our system, we have implemented a dynamically updateable web server, FlashEd. We discuss our experience building and maintaining FlashEd, and generalize to present observations about updateable software development. Performance experiments show that for FlashEd, the overhead due to updating is low: typically less than 1 percent.},
+  file = {/home/mat/Zotero/storage/ZHNRPQXG/Hicks and Nettles - 2005 - Dynamic software updating.pdf}
+}
+@article{dynamicChallenges,
+  title = {Dynamic {{Software Update}} for {{Production}} and {{Live Programming Environments}}},
+  author = {Gonzalez, Elisa and Dony, Christophe and Nierstrasz, Oscar and Boix, Elisa GONZALEZ},
+  abstract = {Updating applications during their execution is used both in production to minimize application downtime and in integrated development environments to provide live programming support. Nevertheless, these two scenarios present different challenges making Dynamic Software Update (DSU) solutions to be specifically designed for only one of these use cases. For example, DSUs for live programming typically do not implement safe point detection or instance migration, while production DSUs require manual generation of patches and lack IDE integration. These solutions also have a limited ability to update themselves or the language core libraries and some of them present execution penalties outside the update window. In this PhD, we propose a unified DSU named gDSU for both live programming and production environments. gDSU provides safe update point detection using call stack manipulation and a reusable instance migration mechanism to minimize manual intervention in patch generation. It also supports updating the core language libraries as well as the update mechanism itself thanks to its incremental copy of the modified objects and its atomic commit operation. gDSU does not affect the global performance of the application and it presents only a run-time penalty during the update window. For example, gDSU is able to apply an update impacting 100,000 instances in 1 second making the application not responsive for only 250 milliseconds. The rest of the time the application runs normally while gDSU is looking for a safe update point during which modified elements will be copied. We also present extensions of gDSU to support transactional live programming and atomic automatic refactorings which increase the usability of live programming environments.},
+  langid = {english},
+  file = {/home/mat/Zotero/storage/7VC5KX47/Gonzalez et al. - Dynamic Software Update for Production and Live Programming Environments.pdf}
+}
+
+
+@inproceedings{marsJpl,
+  title = {Six {{Years}} and 184 {{Tickets}}: {{The Vast Scope}} of the {{Mars Science Laboratory}}'s {{Ultimate Flight Software Release}}},
+  shorttitle = {Six {{Years}} and 184 {{Tickets}}},
+  booktitle = {2023 {{IEEE Aerospace Conference}}},
+  author = {Holloway, Alexandra and Denison, Jonathan and Patel, Neel and Maimone, Mark and Rankin, Arturo},
+  date = {2023-03-04},
+  pages = {1--12},
+  publisher = {IEEE},
+  location = {Big Sky, MT, USA},
+  doi = {10.1109/AERO55745.2023.10115609},
+  url = {https://ieeexplore.ieee.org/document/10115609/},
+  urldate = {2026-12-07},
+  abstract = {The Mars Science Laboratory (MSL) Curiosity rover is about to receive its sixth and likely final complete flight software update after having operated on Mars for more than a decade. Software transitions on MSL provide an opportunity to add or replace functionality, fix bugs, and prepare for future capabilities. The penultimate full software release, R12, was installed on Curiosity in 2015, three years after its August 2012 landing, and was followed over the subsequent seven years by many patches as engineers worked to address new mission constraints quickly. Because each additional patch increases the complexity of maintaining and operating the rover, a new flight software update called R13 was proposed, which aimed to make operations more straightforward by incorporating existing patches, improved software capabilities, and new software capabilities into a single monolithic rover flight software image. The R13 development effort kicked off in early 2017. Over the next six years, the scope of R13 expanded to include many desired capabilities and bug fixes – some of which were proposed even earlier than 2015 but were unable to be implemented in R12. Overall, the MSL Change Control Board approved 56 bug fixes and 53 new features for R13 development. Twenty-seven developers implemented these changes over a 3.5-year period. Following a 2.25-year testing campaign, R13 was approved for use in flight onboard Curiosity. In this paper, we detail the path of the R13 flight software release from its proposal in April 2016 to its approval for use in flight in September 2022.},
+  eventtitle = {2023 {{IEEE Aerospace Conference}}},
+  isbn = {978-1-6654-9032-0},
+  langid = {english},
+  file = {/home/mat/Zotero/storage/33FQSM72/Holloway et al. - 2023 - Six Years and 184 Tickets The Vast Scope of the Mars Science Laboratory's Ultimate Flight Software.pdf}
+}
+
+
+@article{cfdp,
+  title = {{{CCSDS File Delivery Protocol}} ({{CFDP}})},
+  date = {2020},
+  langid = {english},
+  file = {/home/mat/Zotero/storage/TAUFQNCZ/2020 - CCSDS File Delivery Protocol (CFDP).pdf}
+}
+
+
+
+@online{CubeSatFlightSoftware,
+  title = {{{CubeSat Flight Software}}: {{Insights}} and a {{Case Study}}},
+  shorttitle = {{{CubeSat Flight Software}}},
+  doi = {10.2514/1.A35882},
+  url = {https://arc.aiaa.org/doi/epdf/10.2514/1.A35882},
+  urldate = {2026-12-08},
+  langid = {english},
+  file = {/home/mat/Zotero/storage/JHJPUFZ7/CubeSat Flight Software Insights and a Case Study.pdf;/home/mat/Zotero/storage/B8INKWUZ/1.html}
+}
+
+@inproceedings{NovelMethodInOrbit,
+  title = {A {{Novel Method}} for In-{{Orbit Software Upgrade Implementation}} for {{NavIC Payload}}},
+  booktitle = {2025 {{IEEE}} 4th {{International Conference}} for {{Advancement}} in {{Technology}} ({{ICONAT}})},
+  author = {Roy, Anand Mohan and Khot, Gopichand R and Tammali, Purushotham and Kadam, Vijay V and Mishra, Deepak},
+  date = {2025-09},
+  pages = {1--9},
+  doi = {10.1109/ICONAT66879.2025.11362503},
+  url = {https://ieeexplore.ieee.org/document/11362503/},
+  urldate = {2026-11-08},
+  abstract = {Onboard software is an integral part of any space mission having software-defined payloads. Dynamic software reconfigurability feature is the need of the hour in order to incorporate the new mission requirements and to take care of the inherent software shortcomings. This paper discusses in detail the bare metal software flow and memory architecture to achieve the re-programmability for the baseband navigation signal generation software for the 2nd generation NavIC payload. The Onboard software for a soft-core Leon-3 processor is implemented on Microchip's Space grade RTG4 SoC FPGA. It implements the baseband navigation signal generation in L5/S and L1 band for the NavIC payload as per the NavIC Signal in Space ICD. The Leon3 processor interfaces with external flash device and an external SRAM. The External Flash is used for storage of microcontroller software image and external SRAM is used as a program and data memory. Micro memory allocation is done for each module and sections of the linker script for the software to achieve the scalability of the modules. Micro memory allocation and custom linker script allows for the partial software modification (through software patches) as well as the sector wise software modification and full software modification by rewriting the onboard NonVolatile memory. The modified software image will be uplinked through the TCTM link of the Spacecraft. This Onboard Software has been implemented for the subsystem of next generation navigation satellite. The full reconfiguration capability has been demonstrated successfully in NVS-01 payload for onboard software performance improvement. The reconfiguration capability can also be utilized to change the signal structure related parameters at the baseband level and repurposing of the payload for a different application.},
+  eventtitle = {2025 {{IEEE}} 4th {{International Conference}} for {{Advancement}} in {{Technology}} ({{ICONAT}})},
+  keywords = {Baseband,Flash,FSU,LEON3,NavIC,Next generation networking,Patch,Payloads,Random access memory,Re-programming,relevance:medium,Resource management,Satellite navigation systems,Satellites,Software,Software performance,SRAM,Writing},
+  file = {/home/mat/Zotero/storage/ELWT458V/Roy et al. - 2025 - A Novel Method for in-Orbit Software Upgrade Implementation for NavIC Payload.pdf}
+}
+
+@inproceedings{PsycheJPL,
+  title = {Planning and {{Executing Psyche}}'s {{First Post-Launch Flight Software Update}}},
+  booktitle = {2025 {{IEEE Aerospace Conference}}},
+  author = {Mukherji, Shubhodeep and Frey, Aigneis and Imken, Travis and Arenas, Marisol and Collins, Steven M. and Feldman, Antonette and Jones, Christopher G. and Schellpfeffer, Maria and Sereno, Virginia and Smith, Lindsey and Sun, George},
+  date = {2025-03},
+  pages = {1--20},
+  issn = {2996-2358},
+  doi = {10.1109/AERO63441.2025.11068442},
+  url = {https://ieeexplore.ieee.org/document/11068442/},
+  urldate = {2026-11-06},
+  abstract = {Flight software updates (FSWU) are amongst the riskiest activities a mission executes during operations. The Psyche mission, which launched on October 13, 2023, to study the largest metal asteroid in the main asteroid belt, (16) Psyche, successfully executed its first FSWU over a two-week period starting on April 29, 2024. This paper will discuss the planning and execution of this critical activity. Planning this activity required coordination between multiple teams and included identifying the optimal window for execution, conducting several trade studies, developing the overall design and on-console procedure, completing an exhaustive test program, and preparing several reviews to solicit feedback. Execution of this activity required preparing and training the team, developing the staffing plan, implementing the update on the spacecraft, which involved an intentional entry into safe mode, and successfully recovering from the safe mode entry. Throughout this process, lessons from previous missions were applied and new lessons were learned, which along with the challenges encountered by Psyche, will also be shared in this paper.},
+  eventtitle = {2025 {{IEEE Aerospace Conference}}},
+  keywords = {Belts,Complexity theory,Metals,Planning,relevance:medium,Reviews,Software,Solar system,Space vehicles,Training},
+  file = {/home/mat/Zotero/storage/2LRPLQ5Z/Mukherji et al. - 2025 - Planning and Executing Psyche's First Post-Launch Flight Software Update.pdf}
+}
+
+@article{fwUpdatingforNanoSat,
+  title = {Firmware Updating Systems for Nanosatellites},
+  author = {Sunter, Indrek and Slavinskis, Andris and Kvell, Urmas and Vahter, Andres and Kuuste, Henri and Noorma, Mart and Kutt, Johan and Vendt, Riho and Tarbe, Karl and Pajusalu, Mihkel and Veske, Mihkel and Ilves, Taavi},
+  date = {2016-05},
+  journaltitle = {IEEE Aerospace and Electronic Systems Magazine},
+  shortjournal = {IEEE Aerosp. Electron. Syst. Mag.},
+  volume = {31},
+  number = {5},
+  pages = {36--44},
+  issn = {0885-8985, 1557-959X},
+  doi = {10.1109/MAES.2016.150162},
+  url = {https://ieeexplore.ieee.org/document/7498202/},
+  urldate = {2026-11-07},
+  langid = {english},
+  keywords = {relevance:high},
+  file = {/home/mat/Zotero/storage/FDUYBKHP/Sunter et al. - 2016 - Firmware updating systems for nanosatellites.pdf;/home/mat/Zotero/storage/V33UVHPR/Sunter et al. - 2016 - Firmware updating systems for nanosatellites.pdf}
+}
+
+
+
+
+@inproceedings{LargeConstUpdate,
+  title = {Large-{{Scale Constellation}} on-{{Orbit Software Update Protocol}}},
+  booktitle = {2025 5th {{International Conference}} on {{Artificial Intelligence}}, {{Robotics}}, and {{Communication}} ({{ICAIRC}})},
+  author = {Hou, Xinyue},
+  date = {2025-11},
+  pages = {981--986},
+  doi = {10.1109/ICAIRC68035.2025.11384817},
+  url = {https://ieeexplore.ieee.org/document/11384817/},
+  urldate = {2026-11-06},
+  abstract = {On-board software distribution is pivotal for sustaining satellite system functionality but faces three core challenges: inherently constrained bandwidth in satellite communications severely limits data transmission efficiency; long propagation distances and complex signal processing induce substantial latency, disrupting interactive transmission; and coordinating satellites with diverse operational states causes significant synchronization issues, endangering constellation-wide data consistency. To tackle these problems, this paper proposes a multistage fountain code broadcasting mechanism fully implemented at the application layer, which optimizes satellite data delivery efficiency by leveraging the rateless transmission and redundant symbol generation properties of fountain codes. Experimental results confirm its effectiveness: it achieves high bandwidth utilization by minimizing redundant data overhead, ensures complete software integrity via built-in verification, and avoids modifying underlying protocols-greatly enhancing compatibility with existing satellite systems-thus providing a practical solution to alleviate bottlenecks in satellite software distribution.},
+  eventtitle = {2025 5th {{International Conference}} on {{Artificial Intelligence}}, {{Robotics}}, and {{Communication}} ({{ICAIRC}})},
+  keywords = {Bandwidth,Codes,content addressing,fountain code,Heuristic algorithms,LEO satellite network,Low earth orbit satellites,Protocols,relevance:medium,Satellite broadcasting,Satellites,Software,software update,Topology,Trees (botanical)},
+  file = {/home/mat/Zotero/storage/IBRYHXVI/Hou - 2025 - Large-Scale Constellation on-Orbit Software Update Protocol.pdf}
+}
+
+@article{InFlightFirwamre,
+  title = {In-{{Flight Firmware Update}} of an {{On-Board Computer}} for {{Small Satellites}}},
+  author = {Mecha, M A and Gagliardi, L L and Finazzi, L and Nardo, F Di},
+  abstract = {In this work, we introduce an In-Flight Firmware Update technique, describing the firmware image preparation, transmission, uploading and error mitigation strategies. This technique was tested on the LabOSat-02 On-Board Computer with satisfactory results. The system was tested with a Bit Error Rate of up to 10−3 with transmission times of less than 3 times the base time (BER = 0) and without errors.},
+  langid = {english},
+  keywords = {relevance:high,status:have-read},
+  file = {/home/mat/Zotero/storage/WMQCRQW3/Mecha et al. - In-Flight Firmware Update of an On-Board Computer for Small Satellites.pdf}
+}
+
+
+
+@inproceedings{taoTransmitting,
+  title = {Transmitting, {{Fast}} and {{Slow}}: {{Scheduling Satellite Traffic}} through {{Space}} and {{Time}}},
+  shorttitle = {Transmitting, {{Fast}} and {{Slow}}},
+  booktitle = {Proceedings of the 29th {{Annual International Conference}} on {{Mobile Computing}} and {{Networking}}},
+  author = {Tao, Bill and Masood, Maleeha and Gupta, Indranil and Vasisht, Deepak},
+  date = {2023-10-02},
+  series = {{{ACM MobiCom}} '23},
+  pages = {1--15},
+  publisher = {Association for Computing Machinery},
+  location = {New York, NY, USA},
+  doi = {10.1145/3570361.3592521},
+  url = {https://dl.acm.org/doi/10.1145/3570361.3592521},
+  urldate = {2026-12-09},
+  abstract = {Earth observation Low Earth Orbit (LEO) satellites collect enormous amounts of data that needs to be transferred first to ground stations and then to the cloud, for storage and processing. Satellites today transmit data greedily to ground stations, with full utilization of bandwidth during each contact period. We show that due to the layout of ground stations and orbital characteristics, this approach overloads some ground stations and underloads others, leading to lost throughput and large end-to-end latency for images. We present a new end-to-end scheduler system called Umbra, which plans transfers from large satellite constellations through ground stations to the cloud, by accounting for both spatial and temporal factors, i.e., orbital dynamics, bandwidth constraints, and queue sizes. At the heart of Umbra is a new class of scheduling algorithms called withhold scheduling, wherein the sender (i.e., satellite) selectively under-utilizes some links to ground stations. We show that Umbra's counter-intuitive approach increases throughput by 13--31\% \&amp; reduces P90 latency by 3--6 ×.},
+  isbn = {978-1-4503-9990-6},
+  file = {/home/mat/Zotero/storage/E9WZDZPZ/Tao et al. - 2023 - Transmitting, Fast and Slow Scheduling Satellite Traffic through Space and Time.pdf}
+}
+
+@online{Satelight,
+  title = {{{SateLight}}: {{A Satellite Application Update Framework}} for {{Satellite Computing}}},
+  shorttitle = {{{SateLight}}},
+  author = {Wen, Jinfeng and Zhao, Jianshu and Zhu, Zixi and Zhang, Xiaomin and Liang, Qi and Zhou, Ao and Wang, Shangguang},
+  date = {2025-09-16},
+  eprint = {2509.12809},
+  eprinttype = {arXiv},
+  eprintclass = {cs.SE},
+  doi = {10.48550/arXiv.2509.12809},
+  url = {http://arxiv.org/abs/2509.12809},
+  urldate = {2026-11-06},
+  abstract = {Satellite computing is an emerging paradigm that empowers satellites to perform onboard processing tasks (i.e., satellite applications), thereby reducing reliance on ground-based systems and improving responsiveness. However, enabling application software updates in this context remains a fundamental challenge due to application heterogeneity, limited ground-tosatellite bandwidth, and harsh space conditions. Existing software update approaches, designed primarily for terrestrial systems, fail to address these constraints, as they assume abundant computational capacity and stable connectivity.},
+  langid = {english},
+  pubstate = {prepublished},
+  keywords = {Computer Science - Software Engineering,relevance:high},
+  file = {/home/mat/Zotero/storage/PHCCCEA8/Wen et al. - 2025 - SateLight A Satellite Application Update Framework for Satellite Computing.pdf}
+}
+
+
+@article{MarsExpress,
+  title = {Flying Gyroless around {{Mars}}: A {{SW}} Update for {{Mars Express}}},
+  author = {García, Juan Manuel and Bielsa, Carlos and Mueller, Michael},
+  date = {2018},
+  journaltitle = {PEER REVIEW},
+  abstract = {In early 2017, four out of the six gyros on board Mars Express showed signs of aging such that, if the gyro usage was not reduced, a worst-case end of mission could happen as soon as late 2018. In April 2018, the Mission Control Team working at ESOC upgraded the Mars Express AOCS On-Board Software incorporating the Gyroless Attitude Estimator from the Rosetta mission. Today, Mars Express is flying gyroless nominally around Mars, saving its gyros for moments where they are strictly necessary. The duty cycle of the IMUs has been reduced significantly, making them no longer the driver for the mission end date. This paper presents the Flight Dynamics work related to the software upgrade, from the initial feasibility studies to the successful implementation and validation of the solution.},
+  langid = {english},
+  keywords = {relevance:medium},
+  file = {/home/mat/Zotero/storage/AE8EQMMT/García et al. - 2018 - Flying gyroless around Mars a SW update for Mars Express.pdf}
 }
