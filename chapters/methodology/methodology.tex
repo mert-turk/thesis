@@ -1,0 +1,119 @@
+\section{Methodology}
+\subsection{Research Approach}
+The thesis aims to evaluate resilience of firmware update architecture in harsh space envoriment. When it comes to develop systems for space envoriment, it requires special care. Radiation induced faults and lack of maintanance are the main reasons that such systems must include fault tolerance mechanisms in order to survive and operate for long times in this hars envoriment. On top of that, COTS platforms even more prone to radiation induced faults in space envoriment, yet they are highly used in latest developments due to their advantage of their cost and avaliability.
+
+Since RQs require design and evaluation, Design Science Research approach have been adopted for this study. DSR approach is quite popular among engineering and computer science. Since, the thesis aims to design and evaluate the fault tolerant firmware update architecture, DSR is the best fit among other research approaches.
+
+In order to determine critical paths of firmware update architecutre, Fault tree analysis (FTA) conducted. To clarify what kind of faults will be injected to evaluate design, fault models are determined. Fault models are useful to represent potantial failures in the design, and take contra-action, such as fault tolerance mechanisms, when designing. It is also useful to create fault injection scenarios. Fault injection could be done to any part of the system, however some of the faults could stay silent and not create failure we aim to investigate. Therefore, fault models give clear direction, when fault injection scenarios are determined . Fault injection campaign table created based on fault models. Fault injection table shows what, when and where faults are injected in order to show clear evaluation to the reader. Fault injection held with both virtual platform and hardware platform. This hybrid approach is used to decrease limitation of one of another. Virtual platform is useful when it comes to inject faults to memory and processor, automate injection, avoiding physical damage and observing results with ease. On the other hand, hardware platform is necessary to observe correctness of design. Therefore, hybrid fault injection approach is chosed.
+
+After fault injection campaign, the collected results is used to evaluate the design and answer the RQs.
+
+(One image for related to research approach)
+
+
+
+\subsection{Fault Models}
+It is not easy to represent all possible faults that may affect firmware update. Yet, systematic thinking of what can go wrong if certain faults occur is a valuable starting point. Describing consequences of certain faults provides a clear path for how to evaluate these faults, and how to avoid failures in a system caused by these faults. Therefore, it is useful to establish assumptions about possible faults that may occur in a system.
+
+A Fault Model (FM) is an engineering method of describing what could go wrong and its possible consequences in a system or operation when a certain fault occurs.[cite]. The modelling of faults can be described at the level at which the study aims to evaluate. This approach also reduces the investigation of faults which affect the other system components but not the firmware update specifically. Thus, it increases the evaluation correctness. On top of that, it gives a clear direction of where faults should be injected, and makes the fault injection campaign clearer.
+
+This study established a fault model table to demonstrate what kind of faults are taken into account, and are part of the evaluation.
+
+Faults are categorized into two different levels, environmental faults and operational faults.
+Each level represents a different cause of faults. Environmental faults, for instance, represent 
+faults that are present in the environment, such as radiation-induced faults. Operational faults, 
+on the other hand, represent faults that may occur during operation, such as communication loss. 
+To identify which category faults belong to, a special identifier tag is used. Table~\ref{tab:fault_level} below 
+describes fault categories, their scope, and their identifier tags.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Fault Categories}
+    \label{tab:fault_level}
+    \begin{tabularx}{\textwidth}{@{} L{2.5cm} Y L{2.2cm} L{1.8cm} @{}}
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+        \rowcolor[gray]{0.85}
+        \textbf{Category} &
+        \textbf{Description} &
+        \textbf{Identifier} &
+        \textbf{Scope} \\
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+        Level 1 - Environmental Faults &
+        Non-destructive radiation-induced effects, such as SEUs and SEFIs. &
+        FM-E-XXX &
+        In scope \\
+
+        \midrule
+
+        &
+        Potentially destructive radiation-induced effects, such as Single Event Latchup (SEL). &
+        FM-E-XXX &
+        Out of scope \\
+
+        \midrule
+
+        Level 2 - Operational Faults &
+        Faults affecting firmware update operations, such as interrupted writes or communication disruptions. &
+        FM-O-XXX &
+        In scope \\
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+    \end{tabularx}
+\end{table}
+
+
+(Make explanation of fault model table)
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Fault Model }
+    \label{tab:fault_model}
+    \begin{tabularx}{\textwidth}{@{} L{2.5cm} Y L{2.2cm} L{2.5cm} @{}}
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+        \rowcolor[gray]{0.85}
+        \textbf{Fault ID} &
+        \textbf{Fault Model} &
+        \textbf{Affected Element} &
+        \textbf{Potantial Consequence } \\
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+        FM-E-001 & Single-bit upset & Firmware image A & Active firmware becomes corrupted. \\
+
+        \midrule
+
+        FM-E-002 & Single-bit upset & Firmware image B & Firmware image becomes corrupted \\
+
+        \midrule
+
+        \dots & \dots & \dots & \dots \\
+        
+        \midrule
+
+        FM-O-007 & Incorrect firmware package & Invalid firmware installation & Input/data faultt \\
+
+
+        \specialrule{1.5pt}{0pt}{0pt}
+
+    \end{tabularx}
+\end{table}
+
+
+\subsection{Fault Injection Campaign}
+Injection strategy, scenarios, test cases, execution procedure, data collection
+\subsection{Evaluation Methodology}
+Recovery metrics, success criteria, data analysis
+\subsection{Experimental Platform}
+What system will I investigate, and under what assumptions?
+Virtual platform, system boundaries, scope
+\subsection{Experimental Limitations}
+Virtual platform limitations, validity boundaries
