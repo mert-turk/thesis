@@ -132,7 +132,40 @@ changes that persist across all future reboots~\cite{marsJpl}.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Firmware Updates in Space Environment}
+\subsection{Challenges of Firmware Updates in Space Environment}
+When operation is intended in the space environment, there are special factors that should be taken into account. 
+Space is a tough environment. Radiation-induced effects can affect the hardware in a way that it may malfunction 
+or may even lose its whole functionality. On the other hand, intermittent ground contact and power loss events 
+introduce other challenges.
+
+Radiation-induced effects are changes in how electronics behave after interacting with radiation. For example, 
+a particle strike can flip a bit in a processor register. If that bit is part of an address, the processor may 
+access the wrong memory location, causing a software crash. The bit flip is the device-level effect, and the 
+crash is the system-level consequence.
+
+Single-event effects (SEEs) occur when a single particle interaction changes a stored state, produces a transient 
+electrical pulse, or interrupts a device function. Some SEEs can permanently damage a device, which may not be 
+possible to mitigate with fault-tolerance techniques. A single-event upset (SEU) is a specific type of SEE that 
+causes a change of state or a transient induced by an ionizing particle, such as a cosmic ray or proton, in a device. 
+These are non-destructive, soft bit errors; resetting or rewriting the device causes normal behavior afterwards. 
+A single-event functional interrupt (SEFI) is a soft error where an upset hits a special control register, causing 
+the device to stop its normal functions. Depending on the device, recovery may require reinitialization, a reset, 
+or a power cycle.
+
+Radiation-induced faults can affect on-orbit firmware updates by corrupting the update image, update metadata, 
+or bootloader where the firmware update mechanism resides. That may put the whole operation at risk, since 
+the bootloader is the program that starts the application.
+
+The software criticality classification is meant to identify which software components are critical, the 
+failure of which causes critical failures at the system level. Based on the ECSS example of star tracker software, 
+bootstrap and memory management software components are identified as software of criticality category B [cite].
+
+Some faults caused by SEUs and SEFIs can be recovered from if the bootloader remains operational. For example, the 
+bootloader can detect a corrupted firmware image by checking its integrity and boot a valid fallback image if one is 
+available. The bootloader can also read the reset cause, such as a watchdog timeout, to help diagnose the interruption. 
+If the primary bootloader itself is corrupted or hangs before it can initiate recovery, the system requires a recovery 
+path that can operate independently of it. Otherwise, the primary bootloader can become a single point of failure.
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Fault-Tolerant Techniques}
