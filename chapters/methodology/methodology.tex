@@ -68,22 +68,22 @@ describes fault categories, their scope, and their identifier tags.
 \end{table}
 
 
-(Make explanation of fault model table)
+Each fault model entry uses a four-column schema: \textbf{Fault ID}, \textbf{Fault}, \textbf{Affected Element}, and \textbf{Potential Consequence}. In this structure, the \textbf{Fault} column strictly identifies the underlying root cause (e.g., a single-bit upset, register bit-flip, or power interruption), the \textbf{Affected Element} specifies the hardware or software component where the fault occurs, and the \textbf{Potential Consequence} describes the resulting error or system-level failure mode (e.g., primary bootloader execution hang or incorrect image selection). Table~\ref{tab:fault_model_summary} illustrates the schema with representative examples, while the complete catalog of environmental (\texttt{FM-E-001}--\texttt{FM-E-061}) and operational (\texttt{FM-O-001}--\texttt{FM-O-007}) fault models is provided in Appendix~A (Table~\ref{tab:fault_model_table}).
 
 \begin{table}[htbp]
     \centering
     \small
-    \caption{Fault Model }
-    \label{tab:fault_model}
-    \begin{tabularx}{\textwidth}{@{} L{2.5cm} Y L{2.2cm} L{2.5cm} @{}}
+    \caption{Representative Fault Model Entries}
+    \label{tab:fault_model_summary}
+    \begin{tabularx}{\textwidth}{@{} L{2.2cm} Y L{2.8cm} L{3.6cm} @{}}
 
         \specialrule{1.5pt}{0pt}{0pt}
 
         \rowcolor[gray]{0.85}
         \textbf{Fault ID} &
-        \textbf{Fault Model} &
+        \textbf{Fault} &
         \textbf{Affected Element} &
-        \textbf{Potantial Consequence } \\
+        \textbf{Potential Consequence} \\
 
         \specialrule{1.5pt}{0pt}{0pt}
 
@@ -91,7 +91,7 @@ describes fault categories, their scope, and their identifier tags.
 
         \midrule
 
-        FM-E-002 & Single-bit upset & Firmware image B & Firmware image becomes corrupted \\
+        FM-E-002 & Single-bit upset & Firmware image B & Secondary firmware image becomes corrupted. \\
 
         \midrule
 
@@ -99,7 +99,7 @@ describes fault categories, their scope, and their identifier tags.
         
         \midrule
 
-        FM-O-007 & Incorrect firmware package & Invalid firmware installation & Input/data faultt \\
+        FM-O-007 & Corrupted or incompatible firmware package upload & Update input interface / staging buffer & Invalid firmware installation attempt (input/data fault). \\
 
 
         \specialrule{1.5pt}{0pt}{0pt}
@@ -109,11 +109,192 @@ describes fault categories, their scope, and their identifier tags.
 
 
 \subsection{Fault Injection Strategy}
-Injection strategy, scenarios, test cases, execution procedure, data collection
+\label{subsec:fi_strategy}
+
+To answer \textbf{RQ1}--\textbf{RQ3} systematically, the fault injection strategy translates the fault models in Section~3.2 (Table~\ref{tab:fault_model_table}) into an executable, repeatable experimental campaign. Rather than injecting arbitrary faults without behavioral context, the strategy defines \emph{what} faults are injected, \emph{where} they are applied, \emph{when} they occur within the firmware update lifecycle, and \emph{how} outcomes are observed and compared across architectures.
+
+\subsubsection{Strategy Overview and Hybrid Platform Split}
+Following the hybrid approach introduced in Section~3.1, fault injection is partitioned across two complementary platforms:
+\begin{itemize}
+    \item \textbf{Virtual Platform Campaign (Renode + Pyrenode):} Primary evaluation environment for automated, high-volume injection of Single Event Upsets (SEUs), Multiple Bit Upsets (MBUs), processor register corruptions, and behavioral Single Event Functional Interrupts (SEFIs) across Zynq-7000 memory regions (OCM, DDR, and emulated flash), ARM Cortex-A9 core registers, and modeled peripherals such as the System Watchdog Timer (SWDT) and Generic Interrupt Controller (GIC).
+    \item \textbf{Physical Hardware Verification (Zynq-7000 Board):} Targeted verification campaign for operational and physical-interface faults that depend on real flash programming physics, UART framing, or hardware reset/power behavior (\texttt{FM-O-001}--\texttt{FM-O-004}, \texttt{FM-O-007}, and pre-corrupted flash image/header checks).
+\end{itemize}
+
+Every injectable fault scenario is executed against both the \textbf{baseline architecture} (without fault-tolerance mechanisms) and the \textbf{proposed fault-tolerant architecture} under identical injection conditions. Because the virtual platform abstracts certain low-level peripheral IP blocks---for example, modeling persistent storage as raw memory rather than a cycle-accurate QSPI controller---test acceptance does not require bit-identical hardware timing. Instead, a test passes when the architecture \textbf{detects the fault and executes the intended counter-action} (such as rejecting a corrupted image via integrity verification, logging diagnostics, or triggering a SWDT reset into a valid fallback or recovery boot path). For fault models targeting recovery-only components (e.g., \texttt{FM-E-006}, \texttt{FM-E-011}, \texttt{FM-E-026}), the proposed architecture is evaluated for graceful degradation and single-point-of-failure (SPOF) elimination (\textbf{RQ3}), while the baseline's failure under the corresponding primary-path fault establishes the comparative reference.
+
+\subsubsection{Fault Injection Dimensions (What, Where, and When)}
+Each fault injection trial is parameterized along three orthogonal dimensions:
+
+\paragraph{Fault Classes and Injection Mechanisms (What and Where).}
+To bridge abstract fault models and concrete emulator/hardware actions, the catalog in Table~\ref{tab:fault_model_table} is grouped into seven operationalized injection classes, summarized in Table~\ref{tab:fi_mapping}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Mapping of Fault Models to Injection Mechanisms and Platforms}
+    \label{tab:fi_mapping}
+    \begin{tabularx}{\textwidth}{@{} L{2.8cm} L{2.8cm} Y L{1.8cm} @{}}
+        \specialrule{1.5pt}{0pt}{0pt}
+        \rowcolor[gray]{0.85}
+        \textbf{Fault Class} &
+        \textbf{Mapped Fault IDs} &
+        \textbf{Injection Mechanism} &
+        \textbf{Platform} \\
+        \specialrule{1.5pt}{0pt}{0pt}
+
+        1. Non-Volatile Storage \& Metadata &
+        \texttt{FM-E-001}--\texttt{012}, \texttt{FM-O-005} &
+        Direct XOR bit-flips (1-bit, multi-bit, burst) in emulated flash image, header, metadata, or SSBL regions; pre-corrupted binary images on hardware. &
+        VP + HW \\
+        \midrule
+
+        2. Volatile RAM \& Control State &
+        \texttt{FM-E-013}--\texttt{017}, \texttt{020}, \texttt{027}--\texttt{034} &
+        Pyrenode memory write (XOR mask) into ELF symbol addresses (\texttt{.data}, \texttt{.bss}, stack frame, state/selection variables, RAM code) at trigger PC or timestamp. &
+        VP \\
+        \midrule
+
+        3. CPU Core Registers &
+        \texttt{FM-E-021}--\texttt{024}, \texttt{FM-E-025}--\texttt{026} &
+        Halt CPU at breakpoint/phase boundary via Pyrenode, flip bit(s) in \texttt{PC}, \texttt{LR}, \texttt{SP}, \texttt{R0}--\texttt{R12}, or \texttt{CPSR}, and resume execution. &
+        VP \\
+        \midrule
+
+        4. Peripheral \& Subsystem SEFIs &
+        \texttt{FM-E-035}--\texttt{039}, \texttt{046}--\texttt{051} &
+        MMIO register corruption (\texttt{SWDT}, \texttt{GIC}, \texttt{UART}, \texttt{DMA}) or Pyrenode peripheral/memory-access fault hooks to emulate functional interruption. &
+        VP \\
+        \midrule
+
+        5. Compound \& Timing-Critical &
+        \texttt{FM-E-052}--\texttt{061} &
+        Multi-event Python scenarios combining dual-target corruptions or secondary upsets injected during flash write, commit, or recovery execution. &
+        VP \\
+        \midrule
+
+        6. Operational Faults &
+        \texttt{FM-O-001}--\texttt{004}, \texttt{FM-O-007} &
+        Simulated mid-write/erase reset, truncated/corrupted UART transfer, and malformed update image in VP; physical power cut, link drop, and bad package on board. &
+        VP + HW \\
+        \midrule
+
+        7. Abstracted / Out-of-Scope Targets &
+        \texttt{FM-E-018}--\texttt{019}, \texttt{040}--\texttt{045}, \texttt{FM-O-006} &
+        CPU cache tags, clock tree, and QSPI controller IP are not modeled in Renode (see Section~\ref{subsec:exp_limitations}); \texttt{FM-O-006} is addressed via static verification. Storage access failures (\texttt{FM-E-045}) are emulated via memory fault hooks and verified on HW. &
+        HW / Lim. \\
+
+        \specialrule{1.5pt}{0pt}{0pt}
+    \end{tabularx}
+\end{table}
+
+\paragraph{Lifecycle Injection Phases (When).}
+Because the impact of a fault depends strongly on system state, injections are synchronized to six distinct phases of the boot and firmware update lifecycle:
+\begin{enumerate}
+    \item \textbf{P1 -- Boot and Partition Selection:} Bootloader initialization, metadata evaluation, and boot-target selection.
+    \item \textbf{P2 -- Update Reception and Staging:} Reception of firmware chunks over the communication interface into the staging buffer.
+    \item \textbf{P3 -- Integrity Verification:} Checksum/CRC and header validation of the staged or stored image.
+    \item \textbf{P4 -- Flash Erase and Programming:} Non-volatile erase and write operations targeting the inactive firmware partition.
+    \item \textbf{P5 -- Partition Commit and Switch:} Updating persistent boot metadata, update state, and recovery counters.
+    \item \textbf{P6 -- Activation and Recovery Execution:} Post-reset boot into the newly activated image, SWDT monitoring, or fallback to the recovery bootloader.
+\end{enumerate}
+
+\subsubsection{Campaign Design and Sampling Strategy}
+To ensure both complete coverage of the fault catalog and unbiased quantitative metrics for \textbf{RQ2}, the evaluation employs a two-tier campaign design (Table~\ref{tab:fi_campaign}):
+
+\begin{itemize}
+    \item \textbf{Tier 1 -- Deterministic Targeted Campaign (100\% Fault-Model Coverage):}
+    Every injectable fault model in Table~\ref{tab:fi_mapping} is explicitly exercised at least once using deterministic triggers (known ELF symbol addresses, metadata offsets, specific CPU registers, and exact phase breakpoints). Across the critical lifecycle phases (\textbf{P1}--\textbf{P6}), this yields approximately 60--90 targeted test cases per architecture on the virtual platform (120--180 runs total), complemented by 10--15 physical hardware tests for operational and flash-interface scenarios. Tier~1 guarantees reproducible verification of edge cases and bootloader SPOF paths (\textbf{RQ3}).
+
+    \item \textbf{Tier 2 -- Stratified Randomized SEU/SEFI Sweep (Statistical Evaluation):}
+    Deterministic injections alone can introduce placement bias. To compute an unbiased quantitative recovery rate (\textbf{RQ2}), a randomized sweep is sized using the binomial proportion sample-size formula:
+    \[
+        n = \frac{z^2 \cdot p(1 - p)}{e^2}
+    \]
+    For a 95\% confidence level ($z = 1.96$), worst-case proportion variance ($p = 0.5$), and margin of error $e = \pm 5\%$ ($0.05$), the required minimum sample size is $n = 385$ trials. Accordingly, the sweep executes $N = 400$ randomized trials per architecture, stratified evenly across the four primary virtual-platform fault domains ($100$ trials per stratum):
+    \begin{enumerate}
+        \item \emph{Stratum 1 (NVM \& Metadata):} Random byte and bit offsets across firmware images, headers, metadata, and bootloader regions.
+        \item \emph{Stratum 2 (Volatile RAM):} Random addresses within bootloader \texttt{.data}, \texttt{.bss}, and stack regions during \textbf{P1}--\textbf{P6}.
+        \item \emph{Stratum 3 (CPU Core Registers):} Random selection of register (\texttt{R0}--\texttt{R12}, \texttt{SP}, \texttt{LR}, \texttt{PC}, \texttt{CPSR}), bit position ($0$--$31$), and execution timestamp.
+        \item \emph{Stratum 4 (Peripheral \& SEFI):} Random register bit-flips in \texttt{SWDT}/\texttt{GIC} or randomized peripheral/memory-access SEFI triggers during active boot or update windows.
+    \end{enumerate}
+    To guarantee paired fairness and full reproducibility, a fixed pseudo-random number generator (PRNG) seed generates the 400 fault vectors once, and the identical fault sequence is replayed on both the baseline and proposed architectures.
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Fault Injection Campaign Summary}
+    \label{tab:fi_campaign}
+    \begin{tabularx}{\textwidth}{@{} L{2.4cm} L{2.5cm} L{2.5cm} L{2.2cm} Y @{}}
+        \specialrule{1.5pt}{0pt}{0pt}
+        \rowcolor[gray]{0.85}
+        \textbf{Campaign} &
+        \textbf{Target Scope} &
+        \textbf{Injection Method} &
+        \textbf{Sample Size} &
+        \textbf{Primary Purpose} \\
+        \specialrule{1.5pt}{0pt}{0pt}
+
+        Tier 1A: Deterministic VP &
+        All VP-injectable \texttt{FM-E-*} \& \texttt{FM-O-*} &
+        Symbol/register/phase breakpoints via Pyrenode &
+        60--90 cases / arch. &
+        100\% FM verification, SPOF boundary checks (\textbf{RQ3}) \\
+        \midrule
+
+        Tier 1B: Targeted HW &
+        \texttt{FM-O-001}--\texttt{004}, \texttt{007}, NVM corruption &
+        Power cut, UART drop, bad image, JTAG flash corrupt &
+        10--15 cases / arch. &
+        Hardware fidelity \& physical storage validation \\
+        \midrule
+
+        Tier 2: Stratified Random VP &
+        NVM, RAM, CPU Regs, SWDT/GIC/SEFI &
+        Fixed-seed PRNG spatial + temporal sampling &
+        400 trials / arch. (100 / stratum) &
+        Unbiased quantitative recovery rate ($\pm 5\%$ at 95\% CI, \textbf{RQ2}) \\
+
+        \specialrule{1.5pt}{0pt}{0pt}
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Automated Execution Procedure}
+On the virtual platform, the campaign is orchestrated by the simulation architecture shown in Figure~\ref{fig:sim_arch}, combining a Python/Pyrenode fault-injection layer with Robot Framework for test control, monitoring, and reporting:
+\begin{enumerate}
+    \item \textbf{Platform Initialization:} Load the compiled \texttt{.elf} bootloader/application binaries and a clean golden flash image and metadata state into the emulated Zynq-7000 machine.
+    \item \textbf{Test Case Arming:} The \emph{Test Controller} (Robot Framework) initiates the target boot or update scenario and arms the \emph{Fault Injector} (Pyrenode) with the trial's fault vector (target domain, address/register, XOR bit mask, and trigger condition).
+    \item \textbf{Synchronized Injection:} Upon reaching the trigger condition (execution address, lifecycle command, or elapsed virtual time), Pyrenode pauses emulation, applies the fault to memory, register, or peripheral state, and resumes execution.
+    \item \textbf{Observation Window:} The \emph{Monitor} captures UART console logs, diagnostic output, SWDT reset events, and active boot-partition indicators until normal completion or a bounded watchdog/hang timeout expires.
+    \item \textbf{Teardown and Reset:} The machine state is completely reset before the next trial to eliminate residual state contamination between runs.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/sim2.pdf}
+    \caption{Automated Virtual-Platform Fault Injection and Evaluation Architecture}
+    \label{fig:sim_arch}
+\end{figure}
+
+\subsubsection{Data Collection and Outcome Classification}
+For every trial, the \emph{Monitor} streams structured execution telemetry to the \emph{Analyzer}, which generates per-campaign test reports (\texttt{.html}) containing: trial identifier, fault model ID, target address or register, bit mask, injection phase/timestamp, reset count, selected boot partition, diagnostic log messages, and pass/fail verdict.
+
+Based on observed system behavior within the observation window, each trial is classified into one of five mutually exclusive outcome categories:
+\begin{enumerate}
+    \item \textbf{Masked / Benign:} The injected fault does not alter visible control flow or data integrity; the system completes boot or update normally.
+    \item \textbf{Detected and Recovered (Primary Path):} The fault is detected (e.g., via CRC failure or transient error handling), a counter-action is executed, and the system successfully updates or boots the intended valid firmware image.
+    \item \textbf{Detected and Rolled Back / Recovered (Fallback Path):} The primary path or image fails safely, and the bootloader or SWDT triggers a counter-action that falls back to the previous valid firmware partition or recovery bootloader.
+    \item \textbf{Silent Data Corruption (Fail):} The fault is neither detected nor mitigated, causing corrupted firmware execution or corrupted metadata acceptance without triggering recovery.
+    \item \textbf{Unrecoverable Hang / Boot Loop (Fail):} The system stalls beyond the observation timeout without recovery or enters a continuous unsuccessful reboot cycle.
+\end{enumerate}
+
+Categories 1--3 satisfy the acceptance criterion, whereas Categories 4--5 constitute failures. Distinguishing \emph{Masked} trials from \emph{Activated} trials (Categories 2--5) allows Section~3.4 to report both overall survival rate and effective recovery rate over activated faults without masking bias.
+
 \subsection{Evaluation Methodology}
 Recovery metrics, success criteria, data analysis
 \subsection{Experimental Platform}
 What system will I investigate, and under what assumptions?
 Virtual platform, system boundaries, scope
 \subsection{Experimental Limitations}
-Virtual platform limitations, validity boundaries
+\label{subsec:exp_limitations}
+Virtual platform limitations, validity boundaries (including Renode modeling constraints: raw memory modeling in place of a dedicated QSPI controller IP, absence of cycle-accurate CPU cache/tag simulation, simplified clock/reset tree behavior, and unmodeled microarchitectural control-path flip-flops).

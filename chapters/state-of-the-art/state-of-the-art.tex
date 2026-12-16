@@ -169,6 +169,60 @@ path that can operate independently of it. Otherwise, the primary bootloader can
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Fault-Tolerant Techniques}
+Space operations are costly, and the harsh space environment can increase the risk of failure. During on-orbit operation, a spacecraft must be able to maintain or 
+restore essential functions after a fault. Because physical maintanance is generally impractical, if not impossible. Fault detection, isolation, and 
+recovery (FDIR) comprises detecting faults, isolating the affected component or function, and taking recovery action where possible.
+\subsubsection{Hardware- and Software- Implemented Fault Tolerance}
+Fault-tolerance techniques enhance system robustness and increase resilience against hardware faults. Such techniques can be implemented at 
+the hardware or software level. Hardware fault-tolerance techniques involve additional components, which provide fault transparency to 
+the software. However, hardware-implemented fault-tolerance mechanisms involve additional hardware components, which provide fault transparency 
+to the software~\cite{schirmeierEfficientFaultInjectionbasedAssessmenta}. However, hardware-implemented fault-tolerance methods increase the system 
+cost and increase energy consumption~\cite{reisSWIFTSoftwareImplemented2005}. On the other hand, software-implemented hardware fault tolerance (SIHFT) techniques improve fault tolerance without 
+relying on additional hardware components. SIHFT techniques can be used for fault detection and/or fault recovery. Some of the drawbacks of SIHFT are that 
+it increases the computational workload and it is unable to cover all faults, such as faults that cause a single point of failure~\cite{reghenzaniCertifiableSoftwareImplementedHardware2024}.
+
+
+\subsubsection{Fault-Tolerance Techniques for Firmware Updates}
+Off-chip mitigation techniques use hardware external to the chip being protected, such as a separate watchdog unit or a supervisory processor. 
+This subsection focuses on SIHFT techniques. These can be a viable solution to deal with non-destructive SEEs. Software-level techniques cannot 
+determine the source of faults, but they can detect faults based on their impact and recover from these faults with recovery techniques.
+
+Fault-tolerance implementation requires the following functions:
+\begin{itemize}
+    \item \textit{Error detection:} Identifies an incorrect state or unexpected behavior caused by active faults that may lead to system failure.
+    \item \textit{Error containment:} Prevents error propagation.
+    \item \textit{Error recovery:} restores the system to an operational state.
+\end{itemize}
+
+Some of the fault-tolerance techniques in the literature are introduced below.
+
+
+\paragraph*{\normalfont\itshape A) Error-Detecting and Error-Correcting Codes:}
+To detect errors in digital information while it is being stored or transferred, redundant information is added to the data. 
+Errors can be detected when reading or receiving the data by using this redundant information~\cite{spinelliErrorCorrectingDetecting2003}. Redundant information can be added as a 
+fixed number of check bits, such as a single parity bit. Some error-detection techniques add a fixed-length check value to the data, which the 
+reader or receiver can verify by recomputing it and comparing it with the stored or received value. Examples of these techniques include checksums, 
+cyclic redundancy checks (CRCs), and cryptographic hash functions such as MD5 and SHA-256~\cite{singhComparativeStudyError2012}.
+
+Error-correction code (ECC), on the other hand, can use redundant data to detect and recover the original data. ECC is added to the data by the sender, 
+so it can be corrected by the receiver if an error occurs in transmission or storage. For example, in the Hamming (7,4) code, the sender encodes 
+each group of four data bits into a seven-bit codeword. If a single bit flips in the codeword during transmission, the receiver can identify 
+and correct it locally~\cite{hammingErrorDetectingError1950}.
+
+\paragraph*{\normalfont\itshape B) Triple Modular Redundancy and Voting:}
+Redundant computations can detect errors by comparing their results.
+
+
+\paragraph*{\normalfont\itshape C) Watchdog-Based Recovery:}
+Redundant computations can detect errors by comparing their results.
+
+
+\paragraph*{\normalfont\itshape D) A/B Partitioning:}
+Redundant computations can detect errors by comparing their results.
+
+
+\paragraph*{\normalfont\itshape E) Rollback:}
+Redundant computations can detect errors by comparing their results.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Fault Injection}

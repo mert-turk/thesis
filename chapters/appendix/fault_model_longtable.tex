@@ -8,13 +8,13 @@
 \caption{Fault Models}\label{tab:fault_model_table} \\
 \specialrule{1.5pt}{0pt}{0pt}
 \rowcolor[gray]{0.85}
-\textbf{Fault ID} & \textbf{Fault Model} & \textbf{Affected Element} & \textbf{Potential Consequence} \\
+\textbf{Fault ID} & \textbf{Fault} & \textbf{Affected Element} & \textbf{Potential Consequence} \\
 \specialrule{1.5pt}{0pt}{0pt}
 \endfirsthead
 \caption[]{Fault Models (continued)} \\
 \specialrule{1.5pt}{0pt}{0pt}
 \rowcolor[gray]{0.85}
-\textbf{Fault ID} & \textbf{Fault Model} & \textbf{Affected Element} & \textbf{Potential Consequence} \\
+\textbf{Fault ID} & \textbf{Fault} & \textbf{Affected Element} & \textbf{Potential Consequence} \\
 \specialrule{1.5pt}{0pt}{0pt}
 \endhead
 \midrule
@@ -24,148 +24,138 @@
 \endlastfoot
 FM-E-001 & Single-bit upset & Firmware image A & Active firmware becomes corrupted. \\
 \midrule
-FM-E-002 & Single-bit upset & Firmware image B & Firmware image becomes corrupted \\
+FM-E-002 & Single-bit upset & Firmware image B & Secondary firmware image becomes corrupted. \\
 \midrule
-FM-E-003 & Multiple-bit corruption & Firmware image A or B & Multiple firmware data elements become corrupted. \\
+FM-E-003 & Multiple-bit upset & Firmware image A or B & Multiple firmware data elements become corrupted. \\
 \midrule
-FM-E-004 & Bootloader code corruption & Primary Bootloader & Primary bootloader cannot execute correctly. \\
+FM-E-004 & Single- or multiple-bit upset & Primary bootloader (SSBL) in NVM & Primary bootloader code is corrupted and cannot execute correctly. \\
 \midrule
-FM-E-005 & Burst or adjacent-cell corruption & Firmware storage & Multiple neighboring data elements become corrupted. \\
+FM-E-005 & Burst or adjacent-cell upset & Firmware storage & Multiple neighboring data elements become corrupted. \\
 \midrule
-FM-E-006 & Recovery bootloader code corruption & Recovery Bootloader & Recovery bootloader becomes unavailable. \\
+FM-E-006 & Single- or multiple-bit upset & Recovery bootloader (SSBL) in NVM & Recovery bootloader becomes corrupted or unavailable. \\
 \midrule
-FM-E-007 & Boot-header corruption & Boot-image header & Boot image cannot be correctly interpreted or loaded. \\
+FM-E-007 & Bit-flip corruption & Boot-image header & Boot image cannot be correctly interpreted or loaded. \\
 \midrule
-FM-E-008 & Boot-metadata corruption & Partition-selection metadata & Incorrect or invalid firmware is selected. \\
+FM-E-008 & Bit-flip corruption & Partition-selection metadata & Incorrect or invalid firmware partition is selected. \\
 \midrule
-FM-E-009 & Update-state corruption & Persistent update state & Update transaction resumes from an inconsistent state. \\
+FM-E-009 & Bit-flip corruption & Persistent update state & Update transaction resumes from an inconsistent state. \\
 \midrule
-FM-E-010 & Integrity-metadata corruption & CRC, checksum, image length & Valid firmware may be rejected or corrupted firmware may be accepted if validation is inadequate. \\
+FM-E-010 & Bit-flip corruption & Integrity metadata (CRC, checksum, length) & Valid firmware may be rejected or corrupted firmware accepted if checks fail. \\
 \midrule
-FM-E-011 & Recovery-counter corruption & Persistent recovery counter & Recovery attempt limits or decisions become incorrect. \\
+FM-E-011 & Bit-flip corruption & Persistent recovery counter & Recovery attempt limits or fallback decisions become incorrect. \\
 \midrule
-FM-E-012 & Diagnostic-metadata corruption & Persistent diagnostic information & Failure information becomes unavailable or misleading. \\
+FM-E-012 & Bit-flip corruption & Persistent diagnostic metadata & Failure information becomes unavailable or misleading. \\
 \midrule
-FM-O-001 & Interrupted programming operation & Flash programming state & Incomplete or incorrectly programmed firmware. \\
+FM-E-013 & Single-bit upset & Bootloader RAM variables & Incorrect runtime execution or boot decisions. \\
 \midrule
-FM-O-002 & Interrupted erase operation & Flash erase block & Existing firmware or metadata becomes partially erased. \\
+FM-E-014 & Multiple-bit upset & Bootloader RAM & Multiple corrupted runtime variables. \\
 \midrule
-FM-E-013 & Storage-access failure & Persistent storage interface & Firmware cannot be read or programmed. \\
+FM-E-015 & Bit-flip corruption & Stack memory & Incorrect return address or execution failure. \\
 \midrule
-FM-E-014 & Single-bit upset & Bootloader RAM variables & Incorrect execution decisions. \\
+FM-E-016 & Bit-flip corruption & Runtime data structures & Invalid pointers or inconsistent update state. \\
 \midrule
-FM-E-015 & Multiple-bit upset & Bootloader RAM & Multiple corrupted runtime variables. \\
+FM-E-017 & Bit-flip corruption & Executable code in RAM & Incorrect instruction decoding or illegal-instruction fault. \\
 \midrule
-FM-E-016 & Stack corruption & Stack memory & Incorrect return address or execution failure. \\
+FM-E-018 & Bit-flip corruption & CPU cache data & Stale or incorrect data is used during boot or update operations. \\
 \midrule
-FM-E-017 & Data-structure corruption & Runtime data structures & Invalid pointers or inconsistent update state. \\
+FM-E-019 & Bit-flip corruption & CPU cache tag or state & Incorrect cache lookup or memory-coherency behavior. \\
 \midrule
-FM-E-018 & Program-counter corruption & Processor execution state & Execution jumps to an incorrect address. \\
+FM-E-020 & Bit-flip corruption & Pointer or memory address variable & Invalid memory access or access to an unintended partition. \\
 \midrule
-FM-E-019 & Link-register corruption & Processor execution state & Incorrect function return. \\
+FM-E-021 & Bit-flip corruption & Program counter (PC) & Execution jumps to an incorrect or invalid address. \\
 \midrule
-FM-E-020 & General-purpose register corruption & Processor registers & Incorrect calculations, addresses, or control decisions. \\
+FM-E-022 & Bit-flip corruption & Link register (LR) & Incorrect function return or control-flow exception. \\
 \midrule
-FM-E-021 & Status-register corruption & Processor status register & Incorrect processor execution behavior. \\
+FM-E-023 & Bit-flip corruption & General-purpose registers (R0--R12) & Incorrect calculations, addresses, or branch decisions. \\
 \midrule
-FM-E-022 & Instruction corruption & Executable code in RAM & Incorrect instruction execution. \\
+FM-E-024 & Bit-flip corruption & Program status register (CPSR) & Incorrect condition flags, processor mode, or interrupt masking. \\
 \midrule
-FM-E-023 & Cache-data corruption & CPU cache & Incorrect data is used during boot or update operations. \\
+FM-E-025 & SEU/SEFI in instruction flow or CPU state & Primary SSBL & Primary bootloader hangs (becomes stuck); boot process stops. \\
 \midrule
-FM-E-024 & Cache-tag or cache-state corruption & CPU cache & Incorrect cache lookup or data-access behavior. \\
+FM-E-026 & SEU/SEFI in instruction flow or CPU state & Recovery SSBL & Recovery bootloader hangs (becomes stuck); recovery cannot complete. \\
 \midrule
-FM-E-025 & Pointer or address corruption & Memory references & Invalid memory access or access to an unintended partition. \\
+FM-E-027 & Bit-flip in branch target or return address & Bootloader control flow & Execution follows an unintended path. \\
 \midrule
-FM-E-026 & Primary bootloader execution hang & Primary SSBL & Boot process stops. \\
+FM-E-028 & Bit-flip in persistent or volatile FSM variable & Update/recovery FSM & State machine enters an invalid or unreachable state. \\
 \midrule
-FM-E-027 & Recovery bootloader execution hang & Recovery SSBL & Recovery cannot complete. \\
+FM-E-029 & Bit-flip in boot-target register or variable & Boot-selection logic & Incorrect firmware image or bootloader is selected. \\
 \midrule
-FM-E-028 & Bootloader control-flow corruption & Bootloader execution & Incorrect execution path. \\
+FM-E-030 & Bit-flip in fallback flag or reset-cause state & Recovery transition logic & Primary boot failure does not trigger recovery. \\
 \midrule
-FM-E-029 & Bootloader state-machine corruption & Update/recovery FSM & Invalid or unreachable state. \\
+FM-E-031 & Persistent bit-flip in boot-status or retry flag & Boot decision mechanism & System enters a repeated unsuccessful boot-loop condition. \\
 \midrule
-FM-E-030 & Incorrect boot-target selection & Boot-selection logic & Incorrect firmware or bootloader selected. \\
+FM-E-032 & Transient upset or premature reset & Critical bootloader transaction & Incomplete transaction or inconsistent persistent state. \\
 \midrule
-FM-E-031 & Recovery-transition failure & Recovery state machine & Primary boot failure does not trigger recovery. \\
+FM-E-033 & Bit-flip in shared metadata or selection logic & Shared recovery dependency & Both primary and recovery boot paths become inaccessible. \\
 \midrule
-FM-E-032 & Repeated boot-loop condition & Boot decision mechanism & System repeatedly enters an unsuccessful boot sequence. \\
+FM-E-034 & Bit-flip in verification result or flag & Image confirmation mechanism & Invalid firmware may be marked as operational. \\
 \midrule
-FM-E-033 & Bootloader interruption during a critical operation & Bootloader execution & Incomplete transaction or inconsistent state. \\
+FM-E-035 & Control-register bit-flip & Watchdog (SWDT) control registers & Watchdog configuration becomes invalid or disabled. \\
 \midrule
-FM-E-034 & Shared recovery-dependency corruption & Shared metadata or selection mechanism & Both boot paths may become inaccessible. \\
+FM-E-036 & Counter/state register bit-flip & Watchdog (SWDT) timer & Premature or missed watchdog timeout. \\
 \midrule
-FM-E-035 & Incorrect firmware confirmation & Image confirmation mechanism & Invalid firmware may be marked as operational. \\
+FM-E-037 & SEFI halting timer logic & Watchdog (SWDT) subsystem & Timeout or reset mechanism becomes unavailable. \\
 \midrule
-FM-E-036 & Watchdog configuration corruption & SWDT control registers & Watchdog does not operate as intended. \\
+FM-E-038 & Control/enable-register bit-flip & Interrupt controller (GIC) & Required interrupts (including watchdog IRQs) are masked or misrouted. \\
 \midrule
-FM-E-037 & Watchdog counter/state corruption & SWDT & Premature or missing timeout. \\
+FM-E-039 & SEFI halting interrupt delivery & Interrupt (GIC) subsystem & Required interrupt handling stops across the system. \\
 \midrule
-FM-E-038 & Watchdog interrupt failure & GIC/interrupt path & Recovery handler is not executed. \\
+FM-E-040 & Control-register bit-flip & Reset controller (SLCR) & Required system reset does not occur or triggers erroneously. \\
 \midrule
-FM-E-039 & Reset-control corruption & Reset controller & Required reset does not occur correctly. \\
+FM-E-041 & SEFI halting reset logic & Reset controller subsystem & Required reset or recovery cannot complete. \\
 \midrule
-FM-E-040 & Clock-control corruption & Clock configuration & Processor or peripheral operation is disrupted. \\
+FM-E-042 & Configuration-register bit-flip & Clock controller & Processor or peripheral clock timing is disrupted. \\
 \midrule
-FM-E-041 & Interrupt-controller state corruption & GIC & Required interrupts are not delivered or handled. \\
+FM-E-043 & SEFI halting clock generation & Clock subsystem & Processor or peripheral stops functioning correctly. \\
 \midrule
-FM-E-042 & Flash-controller state corruption & QSPI/NAND controller & Firmware cannot be read or programmed. \\
+FM-E-044 & Control/status-register bit-flip & Storage controller (QSPI/NAND) & Firmware cannot be read or programmed via controller registers. \\
 \midrule
-FM-E-043 & Flash communication failure & Storage interface & Read/write operations fail. \\
+FM-E-045 & SEFI on storage interface or bus & Persistent storage (QSPI/flash) interface & Read and write transactions fail or return corrupted data. \\
 \midrule
-FM-E-044 & DMA state corruption & DMA descriptors/control & Firmware transfer becomes incorrect. \\
+FM-E-046 & Descriptor or control-register bit-flip & DMA controller & Firmware transfer uses wrong address/length or stalls. \\
 \midrule
-FM-E-045 & Peripheral control-register corruption & Required peripheral & Peripheral behaves incorrectly or becomes unavailable. \\
+FM-E-047 & SEFI halting transfer engine & DMA subsystem & Firmware transfer is interrupted or aborted. \\
 \midrule
-FM-E-046 & Memory-controller functional interruption & Memory subsystem & Required memory accesses fail. \\
+FM-E-048 & SEFI on memory controller or bus & Volatile memory (OCM/DDR) subsystem & Required memory read/write accesses fail or stall. \\
 \midrule
-FM-E-047 & Processor execution lockup & Processing system & Bootloader stops executing. \\
+FM-E-049 & SEFI in processor control logic & ARM Cortex-A9 CPU core & Processor execution lockup or control-path interruption; bootloader stops. \\
 \midrule
-FM-E-048 & Processor control-path interruption & CPU control logic & Incorrect or interrupted execution. \\
+FM-E-050 & Control-register bit-flip & Required peripheral (e.g., UART) & Peripheral behaves incorrectly or becomes unavailable. \\
 \midrule
-FM-E-049 & Boot-device interface interruption & QSPI controller & Bootloader cannot access firmware. \\
+FM-E-051 & SEFI interrupting active execution & Primary or recovery SSBL & Bootloader cannot complete its boot or update operation. \\
 \midrule
-FM-E-050 & Interrupt subsystem interruption & GIC & Required interrupt handling stops. \\
+FM-E-052 & Simultaneous multi-bit upset & Firmware images A and B & No valid firmware image remains in non-volatile storage. \\
 \midrule
-FM-E-051 & Clock subsystem interruption & Clock control & Processor or peripheral stops functioning correctly. \\
+FM-E-053 & Simultaneous multi-bit upset & Primary and recovery SSBLs & No usable secondary boot path remains. \\
 \midrule
-FM-E-052 & Reset subsystem interruption & Reset controller & Required reset or recovery cannot complete. \\
+FM-E-054 & Simultaneous bit-flip corruption & Firmware image and boot metadata & Firmware integrity and partition selection are compromised together. \\
 \midrule
-FM-E-053 & Watchdog subsystem interruption & SWDT & Timeout or reset mechanism becomes unavailable. \\
+FM-E-055 & Simultaneous bit-flip corruption & Bootloader code and recovery metadata & Primary execution fails and recovery path becomes inaccessible. \\
 \midrule
-FM-E-054 & Memory subsystem interruption & Memory controller & Required memory accesses fail. \\
+FM-E-056 & SEU/SEFI during flash write window & Inactive image and update state & Incomplete firmware image and inconsistent update state. \\
 \midrule
-FM-E-055 & DMA functional interruption & DMA subsystem & Firmware transfer becomes interrupted. \\
+FM-E-057 & SEU/SEFI during partition commit & Boot metadata and selection state & Incorrect next-boot decision after reset. \\
 \midrule
-FM-E-056 & Bootloader functional interruption & Primary or recovery SSBL & Bootloader cannot complete its operation. \\
+FM-E-058 & Repeated SEUs prior to recovery completion & Persistent or volatile recovery elements & Recovery mechanism is disrupted before completion. \\
 \midrule
-FM-E-057 & Simultaneous corruption of both firmware images & Image A and B & No valid firmware image remains. \\
+FM-E-059 & SEU/SEFI during active recovery & Recovery bootloader and dependencies & Recovery attempt fails mid-execution. \\
 \midrule
-FM-E-058 & Primary and recovery bootloader corruption & Both SSBLs & No usable secondary boot path. \\
+FM-E-060 & Bit-flip during recovery verification & Recovery image and integrity metadata & Recovery image is incorrectly rejected or accepted. \\
 \midrule
-FM-E-059 & Firmware and metadata corruption & Firmware image and metadata & Firmware integrity and selection are compromised. \\
+FM-E-061 & Common-mode SEU/SEFI & Shared hardware or software dependencies & Redundant boot or firmware paths fail together. \\
 \midrule
-FM-E-060 & Bootloader and recovery-metadata corruption & Bootloader and shared metadata & Recovery path becomes inaccessible. \\
+FM-O-001 & Interrupted flash programming operation & Flash programming state / inactive partition & Incomplete or incorrectly programmed firmware image. \\
 \midrule
-FM-E-061 & Fault during firmware programming & Inactive image and update state & Incomplete firmware image. \\
+FM-O-002 & Interrupted flash erase operation & Flash erase block & Existing firmware or metadata becomes partially erased. \\
 \midrule
-FM-E-062 & Fault during partition switching & Boot metadata and selection state & Incorrect next-boot decision. \\
+FM-O-003 & Unexpected power interruption & Entire SoC / active flash transaction & Abrupt reset and incomplete flash programming or metadata commit. \\
 \midrule
-FM-E-063 & Repeated upset before recovery & Multiple persistent or volatile elements & Recovery mechanism is disrupted before completion. \\
+FM-O-004 & Communication link interruption during update & Ground-to-OBC transfer interface & Incomplete firmware transfer or stalled update session. \\
 \midrule
-FM-E-064 & Fault during recovery execution & Recovery bootloader and dependencies & Recovery attempt fails. \\
+FM-O-005 & Flash wear or data-retention degradation & Non-volatile flash cells & Persistent bit corruption in stored firmware or metadata. \\
 \midrule
-FM-E-065 & Fault during recovery-image verification & Recovery image and integrity data & Recovery image is incorrectly accepted or rejected. \\
+FM-O-006 & Systematic software design defect & Bootloader or update logic & Incorrect update or recovery behavior (addressed via verification, outside runtime FI). \\
 \midrule
-FM-E-066 & Common-mode corruption & Shared hardware/software dependencies & Redundant paths fail together. \\
-\midrule
-FM-O-003 & Unexpected power interruption & Incomplete flash programming & Operational disturbance \\
-\midrule
-FM-O-004 & Communication interruption during update & Incomplete firmware transfer & Operational disturbance \\
-\midrule
-FM-O-005 & Flash wear or retention degradation & Persistent image corruption & Memory reliability \\
-\midrule
-FM-O-006 & Software design defect & Incorrect update or recovery behavior & Systematic fault \\
-\midrule
-FM-O-007 & Incorrect firmware package & Invalid firmware installation & Input/data fault \\
+FM-O-007 & Corrupted or incompatible firmware package upload & Update input interface / staging buffer & Invalid firmware installation attempt (input/data fault). \\
 \end{longtable}
 }
