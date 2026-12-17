@@ -210,15 +210,23 @@ each group of four data bits into a seven-bit codeword. If a single bit flips in
 and correct it locally~\cite{hammingErrorDetectingError1950}.
 
 \paragraph*{\normalfont\itshape B) Triple Modular Redundancy and Voting:}
-Redundant computations can detect errors by comparing their results.
-
+The basic idea of redundancy is to have multiple resources that perform the same function. Triple modular redundancy includes three replicas of the same resource that
+operate at the same time. The comparison step is handled by a voter, which compares the replicas’ outputs. A disagreement indicates a discrepancy, and the voter masks 
+an incorrect result when the other two replicas agree on the correct value. A voter takes the result that at least two replicas agree on. For example, if the correct 
+temperature is 24 °C and three temperature sensors report 24 °C, 24 °C, and 62 °C, the voter compares their outputs and returns 24 °C. In this case, the system can 
+produce the correct output even though one of the sensors produces an incorrect result.
 
 \paragraph*{\normalfont\itshape C) Watchdog-Based Recovery:}
 Redundant computations can detect errors by comparing their results.
 
 
 \paragraph*{\normalfont\itshape D) A/B Partitioning:}
-Redundant computations can detect errors by comparing their results.
+A/B partitioning provides the ability to start another application image in memory in case of failure of the current application image. 
+This ability is especially important for systems where physical maintenance is limited. To give a couple of examples of where this technique is 
+useful, imagine that the application image in slot A has a software bug that did not show up during verification and suddenly causes the software to crash. 
+In this case, after the system detects the failure and resets, the boot software can select and start the image in slot B if it contains a known-good version that 
+does not share the bug. Also, in environments where transient faults are a real danger, having a redundant application image is useful in case the stored primary 
+image is corrupted.
 
 
 \paragraph*{\normalfont\itshape E) Rollback:}
