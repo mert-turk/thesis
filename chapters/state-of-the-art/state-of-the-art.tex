@@ -158,7 +158,7 @@ the bootloader is the program that starts the application.
 
 The software criticality classification is meant to identify which software components are critical, the 
 failure of which causes critical failures at the system level. Based on the ECSS example of star tracker software, 
-bootstrap and memory management software components are identified as software of criticality category B [cite].
+bootstrap and memory management software components are identified as software of criticality category B~\cite{criticb}.
 
 Some faults caused by SEUs and SEFIs can be recovered from if the bootloader remains operational. For example, the 
 bootloader can detect a corrupted firmware image by checking its integrity and boot a valid fallback image if one is 
@@ -217,7 +217,10 @@ temperature is 24 °C and three temperature sensors report 24 °C, 24 °C, and 6
 produce the correct output even though one of the sensors produces an incorrect result.
 
 \paragraph*{\normalfont\itshape C) Watchdog-Based Recovery:}
-Redundant computations can detect errors by comparing their results.
+A watchdog mechanism is used to monitor the health of the system. The system must restart the watchdog timer within a predetermined time period. 
+When the watchdog timer expires, it indicates that the system did not restart it within that period. This could be caused by a software bug or a 
+transient fault such as a SEFI. After that, recovery mechanisms can be invoked~\cite{holdingSoftwareFaultTolerance1988}. A watchdog mechanism is useful against soft faults that halt the 
+processor and require a system reset to restore normal operation.
 
 
 \paragraph*{\normalfont\itshape D) A/B Partitioning:}
@@ -229,11 +232,16 @@ does not share the bug. Also, in environments where transient faults are a real 
 image is corrupted.
 
 
-\paragraph*{\normalfont\itshape E) Rollback:}
-Redundant computations can detect errors by comparing their results.
-
+\paragraph*{\normalfont\itshape E) Fallback:}
+When there is a redundant image in memory, the system can fall back to that image if the application fails due to a software bug or corruption of the 
+current image. This fallback can restore operation by starting the redundant image.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Fault Injection}
+\subsubsection{Purpose of Fault Injection}
+\subsubsection{Fault Models}
+\subsubsection{Hardware-Based Fault Injection}
+\subsubsection{Virtual Platform–Based Fault Injection.}
+\subsubsection{Comparison of Fault Injection Approaches}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Related Work and Comparative Analysis}
